@@ -16,7 +16,7 @@ const lessonMarker = lessonScript + '{{lesson-data}}</script>';
 const imageTypes = { jpg: 'jpeg', jpeg: 'jpeg', png: 'png', webp: 'webp' };
 
 // 单元源码里的图片为独立文件，发布时内嵌，便于离线打开原课件。
-function embedLessonData(template, directory) {
+function embedLessonData(template, directory, publicStem) {
   const path = directory + '/lesson.json';
   if (!existsSync(path)) {
     assert(!template.includes('{{lesson-data}}'), path + ' 缺少课件数据');
@@ -34,6 +34,14 @@ function embedLessonData(template, directory) {
     assert(existsSync(imagePath), imagePath + ' 缺少图片文件');
     const mime = imageTypes[match[1].toLowerCase()];
     images[id] = 'data:image/' + mime + ';base64,' + readFileSync(imagePath).toString('base64');
+  }
+  // 视频单独发布，点击播放时再加载，避免把整段视频写进课件 HTML。
+  for (const [id, file] of Object.entries(lesson.videos ?? {})) {
+    assert(validId(id) && file === 'videos/' + id + '.mp4', path + ' 视频路径有误 ' + id);
+    const output = publicStem + '-' + id + '.mp4';
+    assert(!files.has(output), output + ' 视频重复');
+    files.set(output, readFileSync(directory + '/' + file));
+    lesson.videos[id] = './' + output.split('/').at(-1);
   }
   const json = JSON.stringify(lesson).replace(/</g, '\\u003c');
   return template.replace(lessonMarker, () => lessonScript + json + '</script>');
@@ -89,7 +97,7 @@ function book(directory) {
     assert(Array.isArray(unit.lessons), stem + ' 课次应为数组');
     const contentPath = inDirectory ? stem + '/content.json' : stem + '.content.json';
     const content = existsSync(contentPath) ? JSON.parse(read(contentPath)) : undefined;
-    const template = inDirectory ? embedLessonData(read(source), stem) : read(source);
+    const template = inDirectory ? embedLessonData(read(source), stem, publicStem) : read(source);
     const rendered = renderUnitContent(template, content, unit.id, contentPath);
     files.set(unit.href, adapt(rendered, unit, source, numbers));
     const cover = inDirectory ? stem + '/images/cover.webp' : stem + '.webp';

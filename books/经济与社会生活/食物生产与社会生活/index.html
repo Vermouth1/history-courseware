@@ -344,6 +344,7 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
 .practice > summary { color:var(--green); cursor:pointer; font-weight:750; padding:.32em 0 }
 .practice > section { margin-top:.68em; padding:.8em; border:1px solid var(--line); border-radius:5px; background:var(--surface) }
 .practice .question h2, .practice .write-label { line-height:1.55 }
+.practice .answer + .write-label { margin-top:.75em }
 .practice .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
 .practice .choices button { font-size:.83em }
 .practice .quote { background:var(--paper); margin:.62em 0 }
@@ -462,9 +463,17 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
         <blockquote>{{text:practice-11-excerpt-1}}</blockquote>
         <p class="note">{{text:practice-11-source-1}}</p>
       </article>
+      <article class="quote">
+        <h3>{{text:practice-11-material-2}}</h3>
+        <blockquote>{{text:practice-11-excerpt-2}}</blockquote>
+        <p class="note">{{text:practice-11-source-2}}</p>
+      </article>
       <label class="write-label" for="practice-11-response-1">{{text:practice-11-question-1}}</label>
       <textarea id="practice-11-response-1" data-write rows="2"></textarea>
       <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>参考答案</strong></p><p>{{text:practice-11-answer-1}}</p><p><strong>解析</strong></p><p>{{text:practice-11-analysis-1}}</p></div></details>
+      <label class="write-label" for="practice-11-response-2">{{text:practice-11-question-2}}</label>
+      <textarea id="practice-11-response-2" data-write rows="2"></textarea>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>参考答案</strong></p><p>{{text:practice-11-answer-2}}</p><p><strong>解析</strong></p><p>{{text:practice-11-analysis-2}}</p></div></details>
     </section>
     <p class="source">{{text:practice-standard}}</p>
   </details>
@@ -491,16 +500,6 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
       </div>
       <p class="feedback" aria-live="polite"></p>
       <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：C</strong></p><p>{{text:practice-5-analysis}}</p></div></details>
-    </section>
-    <section aria-labelledby="practice-11-material-2">
-      <article class="quote">
-        <h2 id="practice-11-material-2">{{text:practice-11-material-2}}</h2>
-        <blockquote>{{text:practice-11-excerpt-2}}</blockquote>
-        <p class="note">{{text:practice-11-source-2}}</p>
-      </article>
-      <label class="write-label" for="practice-11-response-2">{{text:practice-11-question-2}}</label>
-      <textarea id="practice-11-response-2" data-write rows="2"></textarea>
-      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>参考答案</strong></p><p>{{text:practice-11-answer-2}}</p><p><strong>解析</strong></p><p>{{text:practice-11-analysis-2}}</p></div></details>
     </section>
     <p class="source">{{text:practice-standard}}</p>
   </details>
