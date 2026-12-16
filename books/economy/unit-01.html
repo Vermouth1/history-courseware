@@ -396,59 +396,59 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   <div class="controls"><button type="button" id="goals">单元课标</button><button type="button" id="fullscreen">全屏</button></div>
 </header>
 <main id="stage"><section class="slide" id="early" data-chapter="1" aria-labelledby="early-title" >
-    <header class="slide-heading"><h1 id="early-title" tabindex="-1">人类是怎样从采集者变成生产者的？</h1></header>
+    <header class="slide-heading"><h1 id="early-title" tabindex="-1">{{text:title}}</h1></header>
     
-  <p class="lede"><b>第1课　从食物采集到食物生产</b>　先看教材三幅图，再沿时间轴梳理过程。</p>
+  <p class="lede"><b>{{text:intro-1}}</b>　{{text:intro-2}}</p>
   <div class="evidence-grid">
     <figure class="figure">
       <button type="button" data-image="early" aria-label="放大远古人类生活想象图（艺术再现）"><img data-asset="early" alt="远古人类生活想象图（艺术再现）"></button>
-      <figcaption><span>图 1　远古人类生活想象图（艺术再现）</span><button class="subtle" data-image="early" data-obs="0" aria-haspopup="dialog">观察点</button></figcaption>
+      <figcaption><span>{{text:caption-1}}</span><button class="subtle" data-image="early" data-obs="0" aria-haspopup="dialog">观察点</button></figcaption>
     </figure>
     <figure class="figure">
       <button type="button" data-image="rice" aria-label="放大河姆渡遗址出土的稻谷和稻茎叶"><img data-asset="rice" alt="河姆渡遗址出土的稻谷和稻茎叶"></button>
-      <figcaption><span>图 2　河姆渡遗址出土的稻谷和稻茎叶</span><button class="subtle" data-image="rice" data-obs="1" aria-haspopup="dialog">观察点</button></figcaption>
+      <figcaption><span>{{text:caption-2}}</span><button class="subtle" data-image="rice" data-obs="1" aria-haspopup="dialog">观察点</button></figcaption>
     </figure>
     <figure class="figure">
       <button type="button" data-image="pig" aria-label="放大贾湖遗址出土的猪骨标本"><img data-asset="pig" alt="贾湖遗址出土的猪骨标本"></button>
-      <figcaption><span>图 3　贾湖遗址出土的猪骨标本</span><button class="subtle" data-image="pig" data-obs="2" aria-haspopup="dialog">观察点</button></figcaption>
+      <figcaption><span>{{text:caption-3}}</span><button class="subtle" data-image="pig" data-obs="2" aria-haspopup="dialog">观察点</button></figcaption>
     </figure></div>
   <ol class="process" aria-label="食物生产的演进过程"><li><button type="button" data-process="0" aria-pressed="true">① 采集渔猎</button></li><li><button type="button" data-process="1" aria-pressed="false">② 掌握生长规律</button></li><li><button type="button" data-process="2" aria-pressed="false">③ 选择、驯化</button></li><li><button type="button" data-process="3" aria-pressed="false">④ 约 1 万年前：农耕和畜牧出现</button></li></ol>
   <p class="process-detail" id="process-detail" aria-live="polite">依靠自然界现成的动植物为生：采集可食植物果实、茎叶，捕捞鱼虾，猎取动物。</p>
-  <p class="key-line">关键判断：农耕与家畜饲养是<strong>相伴发展</strong>，不是“先有农业、后有畜牧”的前后替代。</p>
+  <p class="key-line">{{text:paragraph-1}}<strong>{{text:paragraph-2}}</strong>{{text:paragraph-3}}</p>
   </section>
 <section class="slide" id="changes" data-chapter="1" aria-labelledby="changes-title" hidden>
-    <header class="slide-heading"><h1 id="changes-title" tabindex="-1">农业的出现，为什么被称为第一次革命？</h1></header>
+    <header class="slide-heading"><h1 id="changes-title" tabindex="-1">{{text:title}}</h1></header>
     
-  <p class="lede">点击三张卡片，展开教材归纳的三方面意义。</p>
+  <p class="lede">{{text:intro-1}}</p>
   <div class="segmented" role="group" aria-label="农业出现的意义"><button type="button" data-transition="0" aria-pressed="true">经济意义</button><button type="button" data-transition="1" aria-pressed="false">生活与生产方式</button><button type="button" data-transition="2" aria-pressed="false">科学技术发展</button></div>
   <p class="process-detail" id="meaning" aria-live="polite">人类从食物采集者转变为食物生产者，生产自己需要的产品，初步改变了纯粹依赖自然资源的状况；增加了食物供应，改善了生存条件，加速了人口增长。</p>
   <div class="transition-pair">
-    <article><h2>食物采集者</h2><p id="before">依靠现成动植物，采集渔猎，迁徙流动，食物来源不稳定。</p></article>
+    <article><h2>{{text:heading-1}}</h2><p id="before">{{text:paragraph-1}}</p></article>
     <span aria-hidden="true">→</span>
-    <article><h2>食物生产者</h2><p id="after">栽培作物、饲养家畜，逐渐定居，食物供应增加，出现分工。</p></article>
+    <article><h2>{{text:heading-2}}</h2><p id="after">{{text:paragraph-2}}</p></article>
   </div>
-  <section class="question" data-question="nature"><h2>课堂辨析：“农业出现后，人类已经完全摆脱了对自然的依赖。”</h2><div class="choices" role="group" aria-label="选择判断">
+  <section class="question" data-question="nature"><h2>{{text:heading-3}}</h2><div class="choices" role="group" aria-label="选择判断">
     <button type="button" aria-pressed="false" data-choice="0" data-correct="true" data-explanation="教材说的是“初步改变”纯粹依赖自然资源，并非完全摆脱自然。">错误</button><button type="button" aria-pressed="false" data-choice="1" data-correct="false" data-explanation="农业仍受气候、土壤、水源等自然条件制约。">正确</button>
     </div><p class="feedback" aria-live="polite"></p></section>
   </section>
 <section class="slide" id="farming" data-chapter="1" aria-labelledby="farming-title" hidden>
-    <header class="slide-heading"><h1 id="farming-title" tabindex="-1">不同地区的食物生产，各有什么特点？</h1></header>
-    <p class="lede">点击地图上的圆点，查看对应地区的作物、家畜与生产方式。</p><div class="map-widget" data-map="farming">
+    <header class="slide-heading"><h1 id="farming-title" tabindex="-1">{{text:title}}</h1></header>
+    <p class="lede">{{text:intro-1}}</p><div class="map-widget" data-map="farming">
   <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">七个地区</button><button type="button" data-layer="1" aria-pressed="false">农耕起源</button><button type="button" data-layer="2" aria-pressed="false">家畜驯养</button><button type="button" data-layer="3" aria-pressed="false">大河流域</button><button type="button" data-layer="4" aria-pressed="false">地中海</button><button type="button" data-layer="5" aria-pressed="false">美洲</button></div>
   <p class="map-time" data-time></p>
-  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">圆点表示代表区域，蓝线为现代河道 · Natural Earth 底图</p></div>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
   <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
   </section>
 <section class="slide" id="relations" data-chapter="1" aria-labelledby="relations-title" hidden>
-    <header class="slide-heading"><h1 id="relations-title" tabindex="-1">食物有了剩余，社会怎样变化？</h1></header>
+    <header class="slide-heading"><h1 id="relations-title" tabindex="-1">{{text:title}}</h1></header>
     
-  <p class="lede">先读恩格斯史料，再按因果顺序点击卡片排列。</p>
+  <p class="lede">{{text:intro-1}}</p>
   <div class="split relation-layout">
-    <div><article class="quote"><h2>读史料</h2><blockquote>“耕地起初是暂时地，后来便永久地分配给各个家庭使用，它向完全的私有财产的过渡，是逐渐进行的……”</blockquote><p class="note">恩格斯《家庭、私有制和国家的起源》<br>教材第6页“学思之窗”</p></article>
-      <p class="callout">谁在使用耕地？使用期限发生了什么变化？</p>
+    <div><article class="quote"><h2>{{text:heading-1}}</h2><blockquote>{{text:quotation-1}}</blockquote><p class="note">{{text:paragraph-1}}<br>{{text:paragraph-2}}</p></article>
+      <p class="callout">{{text:paragraph-3}}</p>
     </div>
     <div class="sequence">
-      <h2>按因果顺序点击卡片</h2>
+      <h2>{{text:heading-2}}</h2>
       <div class="sequence-options"><button type="button" data-step="2">阶级产生</button><button type="button" data-step="0">产品有了剩余</button><button type="button" data-step="3">国家形成</button><button type="button" data-step="1">私有制出现，贫富分化</button></div>
       <ol id="sequence-result" aria-label="已排列的环节"></ol>
       <div class="sequence-controls"><button type="button" class="primary" data-sequence="check">检查顺序</button><button type="button" data-sequence="reset">重新排列</button></div>
@@ -457,35 +457,35 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   </div>
   </section>
 <section class="slide" id="review" data-chapter="1" aria-labelledby="review-title" hidden>
-    <header class="slide-heading"><h1 id="review-title" tabindex="-1">回扣课标：这一课我们掌握了什么？</h1></header>
+    <header class="slide-heading"><h1 id="review-title" tabindex="-1">{{text:title}}</h1></header>
     
-  <p class="lede">对照课标要求，梳理本课知识结构。</p>
+  <p class="lede">{{text:intro-1}}</p>
   <div class="split recap">
-    <section><h2>过程与意义</h2><ul><li>过程：采集渔猎 → 掌握规律 → 选择驯化 → 农耕畜牧出现</li><li>意义：采集者变为生产者，初步改变依赖自然的状况</li><li>推动定居、聚落、社会分工与手工业发展</li><li>推动天文历法、数学等科技发展</li></ul></section><section><h2>地区特点与社会影响</h2><ul><li>西亚、北非、南亚、东亚：灌溉农业，孕育古代文明</li><li>地中海地区：谷物、橄榄葡萄与奴隶制劳动并存</li><li>美洲：玉米、甘薯、马铃薯等特有作物</li><li>生产关系随剩余产品出现，走向私有制、阶级与国家</li></ul></section>
+    <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
   </div>
   <div class="reflection">
-    <label class="write-label" for="exit-response">用一句话概括本课。</label><textarea id="exit-response" data-write rows="2"></textarea>
-    <details class="answer"><summary>查看一句话结论</summary><div><p>一句话结论：农业和畜牧的出现，使人类从向自然索取食物转向主动生产食物；它是定居、分工、文明与国家产生的重要基础。</p></div></details>
+    <label class="write-label" for="exit-response">{{text:prompt-1}}</label><textarea id="exit-response" data-write rows="2"></textarea>
+    <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-1}}</p></div></details>
   </div>
   </section>
 <section class="slide" id="exchange" data-chapter="2" aria-labelledby="exchange-title" hidden>
-    <header class="slide-heading"><h1 id="exchange-title" tabindex="-1">新航路开辟后的食物物种交流</h1></header>
+    <header class="slide-heading"><h1 id="exchange-title" tabindex="-1">{{text:title}}</h1></header>
     <div class="map-widget" data-map="world">
   <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">美洲物种外传</button><button type="button" data-layer="1" aria-pressed="false">其他地区物种传入美洲</button><button type="button" data-layer="2" aria-pressed="false">番茄新品种回传</button></div>
   <p class="map-time" data-time></p>
-  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">箭头示意传播方向，圆点可查看当地情况 · Natural Earth 底图</p></div>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
   <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
   </section>
 <section class="slide" id="routes" data-chapter="2" aria-labelledby="routes-title" hidden>
-    <header class="slide-heading"><h1 id="routes-title" tabindex="-1">玉米和甘薯怎样传入中国？</h1></header>
+    <header class="slide-heading"><h1 id="routes-title" tabindex="-1">{{text:title}}</h1></header>
     <div class="map-widget" data-map="chinaRoutes">
   <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">玉米 · 明朝</button><button type="button" data-layer="1" aria-pressed="false">甘薯 · 明万历年间</button></div>
   <p class="map-time" data-time></p>
-  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">箭头示意传入方向，点击目的地查看依据 · Natural Earth 底图</p></div>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
   <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
   </section>
 <section class="slide" id="chronology" data-chapter="2" aria-labelledby="chronology-title" hidden>
-    <header class="slide-heading"><h1 id="chronology-title" tabindex="-1">这些作物何时传入中国？</h1></header>
+    <header class="slide-heading"><h1 id="chronology-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="table-tools">
     <div class="segmented" role="group" aria-label="物种传播对照表">
@@ -496,31 +496,31 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   </div>
   <table id="arrivals" >
     <thead><tr><th scope="col">美洲作物</th><th scope="col">传入中国的时间</th><th scope="col">在中国的推广或用途</th></tr></thead>
-    <tbody><tr><th scope="row"><button class="crop-image" data-image="ming" aria-label="查看玉米教材图">玉米</button></th><td data-title="传入中国的时间"><span>明朝</span></td><td data-title="在中国的推广或用途"><span>先在丘陵山地种植，后扩展到平原，清朝大规模推广。</span></td></tr><tr><th scope="row">甘薯（番薯）</th><td data-title="传入中国的时间"><span>明朝</span></td><td data-title="在中国的推广或用途"><span>福建发生旱灾时，甘薯帮助饥民渡过饥荒。</span></td></tr><tr><th scope="row"><button class="crop-image" data-image="tomato" aria-label="查看番茄教材图">番茄</button></th><td data-title="传入中国的时间"><span>明朝</span></td><td data-title="在中国的推广或用途"><span>起初供观赏和药用，清朝开始作为蔬菜种植。</span></td></tr><tr><th scope="row">辣椒</th><td data-title="传入中国的时间"><span>明朝</span></td><td data-title="在中国的推广或用途"><span>传入中国后称“番椒”。</span></td></tr><tr><th scope="row"><button class="crop-image" data-image="potato" aria-label="查看马铃薯教材图">马铃薯</button></th><td data-title="传入中国的时间"><span>明朝</span></td><td data-title="在中国的推广或用途"><span>在中国的传播历程与玉米相似。</span></td></tr></tbody>
+    <tbody><tr><th scope="row"><button class="crop-image" data-image="ming" aria-label="查看玉米教材图">玉米</button></th><td data-title="传入中国的时间"><span>{{text:table-cell-1}}</span></td><td data-title="在中国的推广或用途"><span>{{text:table-cell-2}}</span></td></tr><tr><th scope="row">{{text:table-cell-3}}</th><td data-title="传入中国的时间"><span>{{text:table-cell-4}}</span></td><td data-title="在中国的推广或用途"><span>{{text:table-cell-5}}</span></td></tr><tr><th scope="row"><button class="crop-image" data-image="tomato" aria-label="查看番茄教材图">番茄</button></th><td data-title="传入中国的时间"><span>{{text:table-cell-6}}</span></td><td data-title="在中国的推广或用途"><span>{{text:table-cell-7}}</span></td></tr><tr><th scope="row">{{text:table-cell-8}}</th><td data-title="传入中国的时间"><span>{{text:table-cell-9}}</span></td><td data-title="在中国的推广或用途"><span>{{text:table-cell-10}}</span></td></tr><tr><th scope="row"><button class="crop-image" data-image="potato" aria-label="查看马铃薯教材图">马铃薯</button></th><td data-title="传入中国的时间"><span>{{text:table-cell-11}}</span></td><td data-title="在中国的推广或用途"><span>{{text:table-cell-12}}</span></td></tr></tbody>
   </table>
   <table id="imports" hidden>
     <thead><tr><th scope="col">传入美洲的物种</th><th scope="col">来源与途径</th><th scope="col">推广与影响</th></tr></thead>
-    <tbody><tr><th scope="row">小麦</th><td data-title="来源与途径"><span>欧洲移民带入</span></td><td data-title="推广与影响"><span>起初仅供富人享用，后来成为主要粮食作物，小麦产业兴盛。</span></td></tr><tr><th scope="row">水稻</th><td data-title="来源与途径"><span>西班牙人带入</span></td><td data-title="推广与影响"><span>18世纪中期，水稻产量在北美仅次于小麦。除本地消费外，还大量出口。</span></td></tr><tr><th scope="row">其他欧亚作物</th><td data-title="来源与途径"><span>欧亚 → 美洲</span></td><td data-title="推广与影响"><span>大麦、苹果、葡萄、甜橙、柠檬、黄瓜、豌豆、甘蔗等在美洲传播。</span></td></tr><tr><th scope="row">鸡、牛、驴、马、猪、羊</th><td data-title="来源与途径"><span>欧洲移民带入</span></td><td data-title="推广与影响"><span>禽畜繁衍，改变动物群落，推动农业发展。</span></td></tr><tr><th scope="row">咖啡</th><td data-title="来源与途径"><span>原产非洲，18世纪初传入拉丁美洲</span></td><td data-title="推广与影响"><span>拉丁美洲后来成为世界咖啡主产区。</span></td></tr></tbody>
+    <tbody><tr><th scope="row">{{text:table-cell-13}}</th><td data-title="来源与途径"><span>{{text:table-cell-14}}</span></td><td data-title="推广与影响"><span>{{text:table-cell-15}}</span></td></tr><tr><th scope="row">{{text:table-cell-16}}</th><td data-title="来源与途径"><span>{{text:table-cell-17}}</span></td><td data-title="推广与影响"><span>{{text:table-cell-18}}</span></td></tr><tr><th scope="row">{{text:table-cell-19}}</th><td data-title="来源与途径"><span>{{text:table-cell-20}}</span></td><td data-title="推广与影响"><span>{{text:table-cell-21}}</span></td></tr><tr><th scope="row">{{text:table-cell-22}}</th><td data-title="来源与途径"><span>{{text:table-cell-23}}</span></td><td data-title="推广与影响"><span>{{text:table-cell-24}}</span></td></tr><tr><th scope="row">{{text:table-cell-25}}</th><td data-title="来源与途径"><span>{{text:table-cell-26}}</span></td><td data-title="推广与影响"><span>{{text:table-cell-27}}</span></td></tr></tbody>
   </table>
-  <p class="source" id="table-credit">教材第8—10页 · 马铃薯的传入时间尚有争议，表中采用明代传入说。</p>
+  <p class="source" id="table-credit">{{text:source-1}}</p>
   </section>
 <section class="slide" id="impact" data-chapter="2" aria-labelledby="impact-title" hidden>
-    <header class="slide-heading"><h1 id="impact-title" tabindex="-1">食物物种交流改变了什么？</h1></header>
+    <header class="slide-heading"><h1 id="impact-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split impact-layout">
     <div><figure class="figure" ><button type="button" data-image="meal" aria-label="放大梵高《吃马铃薯的人》"><img data-asset="meal" alt="梵高《吃马铃薯的人》"></button>
-    <figcaption><span>梵高《吃马铃薯的人》</span><small>1885年油画 · 教材第11页</small></figcaption></figure>
-      <p class="callout">从这家人的餐桌可以看出什么？哪一项影响还需要其他证据？</p>
+    <figcaption><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></figcaption></figure>
+      <p class="callout">{{text:paragraph-1}}</p>
     </div>
     <div class="effects">
-      <details name="impact" ><summary><b>粮食与人口</b>粮食增产，人口增长</summary><p>玉米为非洲干旱地区提供了食物，甘薯帮助16世纪末福建饥民度荒。</p></details><details name="impact" open><summary><b>饮食与生产</b>主食变化，饲料增加</summary><p>马铃薯进入欧洲人的日常饮食。玉米等还可用作饲料，促进畜牧业发展，增加肉、蛋、奶供应。</p></details><details name="impact" ><summary><b>经济与贸易</b>余粮上市，出口增加</summary><p>中国的高产作物增加了可出售的余粮，促进商品经济发展。北美水稻大量出口，带动对外贸易。</p></details><details name="impact" ><summary><b>土地与环境</b>耕地扩大，过垦伤地</summary><p>中国部分丘陵、荒地得到利用，过度开垦引起水土流失。美洲一些地区因过牧和滥伐而损失植被。</p></details>
+      <details name="impact" ><summary><b>{{text:prompt-1}}</b>{{text:prompt-2}}</summary><p>{{text:paragraph-2}}</p></details><details name="impact" open><summary><b>{{text:prompt-3}}</b>{{text:prompt-4}}</summary><p>{{text:paragraph-3}}</p></details><details name="impact" ><summary><b>{{text:prompt-5}}</b>{{text:prompt-6}}</summary><p>{{text:paragraph-4}}</p></details><details name="impact" ><summary><b>{{text:prompt-7}}</b>{{text:prompt-8}}</summary><p>{{text:paragraph-5}}</p></details>
       <button class="subtle" data-image="colony">读图 · 北美的小麦和水稻分别种在哪里？</button>
     </div>
   </div>
-  <p class="source">教材第10—12页 · 食物物种交流带来的影响</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="material" data-chapter="2" aria-labelledby="material-title" hidden>
-    <header class="slide-heading"><h1 id="material-title" tabindex="-1">高产作物如何改变明清中国？</h1></header>
+    <header class="slide-heading"><h1 id="material-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="material-layout">
     <div>
@@ -528,111 +528,111 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
       <div class="material-tools"><button class="subtle" data-image="source">放大原图</button><span>补充史料 · 对读教材第12页</span></div>
     </div>
     <div class="reading">
-      <h2>哪些语句能支持你的判断？</h2>
+      <h2>{{text:heading-1}}</h2>
       <div class="segmented" aria-label="选择史料线索" role="group">
         <button data-evidence="0" aria-pressed="false">粮食与经济</button>
         <button data-evidence="1" aria-pressed="false">人口与垦殖</button>
         <button data-evidence="2" aria-pressed="false">生态后果</button>
       </div>
       <div aria-live="polite" id="evidence-result">
-        <p class="callout">先圈出粮食增产的好处，再找出山区过度开垦的后果。</p>
+        <p class="callout">{{text:paragraph-1}}</p>
       </div>
     </div>
   </div>
-  <details class="answer"><summary>与《建始县志》互证</summary><div><p>“邑境山多田少，居民倍增，稻谷不足以给，则于山上种包谷、洋芋、荞麦、燕麦或蕨蒿之类。深林剪伐殆尽……”　——袁景晖《建始县志》</p><p>两则材料都写到人口增长推动山地开垦。县志记录林木遭砍伐，补充史料进一步说明泥沙入河的后果。</p></div></details>
+  <details class="answer"><summary>{{text:prompt-1}}</summary><div><p>{{text:paragraph-2}}</p><p>{{text:paragraph-3}}</p></div></details>
 
   </section>
 <section class="slide" id="recap-2" data-chapter="2" aria-labelledby="recap-2-title" hidden>
-    <header class="slide-heading"><h1 id="recap-2-title" tabindex="-1">第2课小结　新航路开辟后的食物物种交流</h1></header>
+    <header class="slide-heading"><h1 id="recap-2-title" tabindex="-1">{{text:title}}</h1></header>
     
     <div class="lesson-summary">
-      <p class="objective"><b>课标 2.1</b>　追踪物种的双向传播，解释它对人类历史的影响。<span>教材第8—12页</span></p>
+      <p class="objective"><b>{{text:paragraph-1}}</b>　{{text:paragraph-2}}<span>{{text:paragraph-3}}</span></p>
       <div class="split">
-        <section><h2>哪些物种跨越了大洋？</h2><ul><li>新航路开辟后，食物物种在各大洲间的交流加快。</li><li>美洲的玉米、甘薯、马铃薯、番茄和辣椒等传向欧洲、亚洲和非洲。</li><li>明朝，玉米经西北、西南和东南沿海等途径传入中国，清朝大规模推广。</li><li>小麦、水稻和牛、马、羊等传入美洲。非洲原产的咖啡后来在拉丁美洲广泛种植。</li></ul></section><section><h2>物种交流带来了什么？</h2><ul><li>高产作物增加粮食供应，增强抵御饥荒的能力，推动人口增长。</li><li>马铃薯改变欧洲人的饮食。玉米等还用作饲料，促进畜牧业发展。</li><li>中国农户出售余粮，北美大量出口水稻，带动商品经济和贸易发展。</li><li>美洲过度放牧和滥伐破坏植被，明清中国部分山区过度开垦，引发水土流失。</li></ul></section>
+        <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
       </div>
       <div class="reflection">
-        <label class="write-label" for="summary-response-2">以玉米或甘薯为例，用一句话说明物种交流怎样影响人口、土地和环境。</label><textarea id="summary-response-2" data-write rows="2"></textarea>
-        <details class="answer"><summary>查看一句话结论</summary><div><p>玉米、甘薯等高产作物增加了粮食供应，支持了人口增长，但人口压力下的过度垦荒也使一些山区出现水土流失。</p></div></details>
+        <label class="write-label" for="summary-response-2">{{text:prompt-1}}</label><textarea id="summary-response-2" data-write rows="2"></textarea>
+        <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-4}}</p></div></details>
       </div>
     </div>
   </section>
 <section class="slide" id="modern" data-chapter="3" aria-labelledby="modern-title" hidden>
-    <header class="slide-heading"><h1 id="modern-title" tabindex="-1">现代食物的生产、储备与食品安全</h1></header>
+    <header class="slide-heading"><h1 id="modern-title" tabindex="-1">{{text:title}}</h1></header>
     
   <p class="lede">冬天也能吃上新鲜蔬菜，靠的是哪项技术？</p>
   <div class="evidence-grid"><figure class="figure" ><button type="button" data-image="greenhouse" aria-label="放大蔬菜温室大棚"><img data-asset="greenhouse" alt="蔬菜温室大棚"></button>
-    <figcaption><span>蔬菜温室大棚</span><small>设施农业 · 教材第13页</small></figcaption></figure><figure class="figure" hidden><button type="button" data-image="plow" aria-label="放大东汉牛耕图画像石拓片"><img data-asset="plow" alt="东汉牛耕图画像石拓片"></button>
-    <figcaption><span>东汉牛耕图画像石拓片</span><small>墓葬图像 · 教材第5页</small></figcaption></figure><figure class="figure" ><button type="button" data-image="machine" aria-label="放大铧式犁"><img data-asset="machine" alt="铧式犁"></button>
-    <figcaption><span>铧式犁</span><small>农业机械 · 教材第13页</small></figcaption></figure><figure class="figure" ><button type="button" data-image="poultry" aria-label="放大现代化养鸡场"><img data-asset="poultry" alt="现代化养鸡场"></button>
-    <figcaption><span>现代化养鸡场</span><small>规模化养殖 · 教材第14页</small></figcaption></figure></div>
+    <figcaption><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></figcaption></figure><figure class="figure" hidden><button type="button" data-image="plow" aria-label="放大东汉牛耕图画像石拓片"><img data-asset="plow" alt="东汉牛耕图画像石拓片"></button>
+    <figcaption><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></figcaption></figure><figure class="figure" ><button type="button" data-image="machine" aria-label="放大铧式犁"><img data-asset="machine" alt="铧式犁"></button>
+    <figcaption><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></figcaption></figure><figure class="figure" ><button type="button" data-image="poultry" aria-label="放大现代化养鸡场"><img data-asset="poultry" alt="现代化养鸡场"></button>
+    <figcaption><span>{{text:caption-4}}</span><small>{{text:note-4}}</small></figcaption></figure></div>
   <div class="techniques" role="group" aria-label="比较生产方式">
     <button data-tech="0" aria-pressed="true">温室种植</button><button data-tech="1" aria-pressed="false">机械耕作</button><button data-tech="2" aria-pressed="false">畜牧与渔业</button>
   </div>
   <p class="process-detail" id="tech-result" aria-live="polite">冬天透光保温，夏天遮阳降温。人们在不同季节都能吃到更多种类的蔬果。</p>
-  <p class="source">工业革命后，机器进入农业。20世纪中叶，部分国家完成农业机械化。此后，良种、化肥和设施农业推动增产。21世纪初，农业生产进一步走向自动化。　教材第13—14页</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="harvest" data-chapter="3" aria-labelledby="harvest-title" hidden>
-    <header class="slide-heading"><h1 id="harvest-title" tabindex="-1">杂交育种怎样帮助人类消除饥饿？</h1></header>
+    <header class="slide-heading"><h1 id="harvest-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split breeding-layout">
     <div>
       <table class="breeding" aria-label="四国育种成果比较">
         <thead><tr><th scope="col">国家</th><th scope="col">时间</th><th scope="col">作物</th><th scope="col">育种成果</th></tr></thead>
         <tbody>
-          <tr><th scope="row">美国</th><td>1930年</td><td>玉米</td><td>推广杂交新品种后，产量明显提高。</td></tr>
-          <tr><th scope="row">墨西哥</th><td>20世纪40年代</td><td>小麦</td><td>亩产从 <strong>50</strong> 千克提高到 <strong>250</strong> 千克，达到原来的 <strong>5 倍</strong>。</td></tr>
-          <tr><th scope="row">菲律宾</th><td>20世纪60年代</td><td>杂交水稻</td><td>在东南亚推广，一季稻亩产可达 <strong>600—650</strong> 千克。</td></tr>
-          <tr><th scope="row">中国</th><td>2014年</td><td>超级杂交水稻</td><td>百亩试验田平均亩产突破 <strong>1,000</strong> 千克，创当时的世界纪录。</td></tr>
+          <tr><th scope="row">{{text:table-cell-1}}</th><td>{{text:table-cell-2}}</td><td>{{text:table-cell-3}}</td><td>{{text:table-cell-4}}</td></tr>
+          <tr><th scope="row">{{text:table-cell-5}}</th><td>{{text:table-cell-6}}</td><td>{{text:table-cell-7}}</td><td>{{text:table-cell-8}} <strong>{{text:table-cell-9}}</strong> {{text:table-cell-10}} <strong>{{text:table-cell-11}}</strong> {{text:table-cell-12}} <strong>{{text:table-cell-13}}</strong>{{text:table-cell-14}}</td></tr>
+          <tr><th scope="row">{{text:table-cell-15}}</th><td>{{text:table-cell-16}}</td><td>{{text:table-cell-17}}</td><td>{{text:table-cell-18}} <strong>{{text:table-cell-19}}</strong> {{text:table-cell-20}}</td></tr>
+          <tr><th scope="row">{{text:table-cell-21}}</th><td>{{text:table-cell-22}}</td><td>{{text:table-cell-23}}</td><td>{{text:table-cell-24}} <strong>{{text:table-cell-25}}</strong> {{text:table-cell-26}}</td></tr>
         </tbody>
       </table>
       <div class="wheat-trial">
-        <label class="area-control" for="area">试算墨西哥小麦增产量 <output id="area-label" for="area">1 亩</output></label>
+        <label class="area-control" for="area">{{text:prompt-1}} <output id="area-label" for="area">1 亩</output></label>
         <input type="range" id="area" min="1" max="10" step="1" value="1">
         <p id="extra-grain" aria-live="polite"></p>
       </div>
     </div>
     <div class="breeding-focus">
       <figure class="figure" ><button type="button" data-image="breeder" aria-label="放大袁隆平在田间查看水稻长势"><img data-asset="breeder" alt="袁隆平在田间查看水稻长势"></button>
-    <figcaption><span>袁隆平在田间查看水稻长势</span><small>杂交育种 · 教材第14页</small></figcaption></figure>
-      <h2>中国的贡献</h2>
-      <p>按试验田平均亩产折算，100 亩可收稻谷<strong>超过 100 吨</strong>。中国的杂交水稻育种突破，为人类在有限耕地上生产更多粮食、减少饥饿提供了技术支持。</p>
+    <figcaption><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></figcaption></figure>
+      <h2>{{text:heading-1}}</h2>
+      <p>{{text:paragraph-1}}<strong>{{text:paragraph-2}}</strong>{{text:paragraph-3}}</p>
     </div>
   </div>
-  <p class="source">教材第14页 · 美国玉米未列出具体亩产。水稻的推广数据和试验田纪录反映不同种植条件，不能据此比较两国的平均亩产。</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="storage" data-chapter="3" aria-labelledby="storage-title" hidden>
-    <header class="slide-heading"><h1 id="storage-title" tabindex="-1">从地窖到万吨粮仓，变了什么？</h1></header>
+    <header class="slide-heading"><h1 id="storage-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split modern-split">
     <div>
       <figure class="figure" ><button type="button" data-image="granary" aria-label="放大辽宁沈阳的国家储备粮粮仓"><img data-asset="granary" alt="辽宁沈阳的国家储备粮粮仓"></button>
-    <figcaption><span>辽宁沈阳的国家储备粮粮仓</span><small>现代粮仓 · 教材第15页</small></figcaption></figure>
-      <p class="case-note">从地窖、陶器储存余粮，到粮仓防鼠、防潮，再到机械通风、低温低氧储藏，储粮条件逐步改善。</p>
-      <p class="callout">20世纪50年代，美国已用机械通风储粮。20世纪70年代，中国开始用机械制冷技术低温储粮。</p>
+    <figcaption><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></figcaption></figure>
+      <p class="case-note">{{text:paragraph-1}}</p>
+      <p class="callout">{{text:paragraph-2}}</p>
     </div>
     <div class="capacity">
-      <h2>一座万吨粮仓相当于多少座百吨粮仓？</h2>
+      <h2>{{text:heading-1}}</h2>
       <div class="segmented" role="group" aria-label="切换仓容量">
         <button data-tons="100" aria-pressed="true">100 吨</button><button data-tons="1000" aria-pressed="false">1,000 吨</button><button data-tons="10000" aria-pressed="false">10,000 吨</button>
       </div>
       <div class="bin-layout">
         <div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div><p class="note">每格代表100吨</p><p id="bin-count" aria-live="polite"></p></div>
+        <div><p class="note">{{text:paragraph-3}}</p><p id="bin-count" aria-live="polite"></p></div>
       </div>
-      <p class="callout">仓容扩大，能存下更多粮食。低温、低氧储藏和智能管理有助于减少损耗，让粮食保存得更久。</p>
+      <p class="callout">{{text:paragraph-4}}</p>
     </div>
   </div>
-  <p class="source">教材第14—15页 · 以100吨、1000吨和1万吨示意教材中的百吨级、千吨级和万吨级仓容。</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="cold" data-chapter="3" aria-labelledby="cold-title" hidden>
-    <header class="slide-heading"><h1 id="cold-title" tabindex="-1">舟山的金枪鱼怎样送到远方的餐桌？</h1></header>
+    <header class="slide-heading"><h1 id="cold-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split cold-layout">
     <div><figure class="figure" ><button type="button" data-image="freezer" aria-label="放大浙江舟山渔民准备将金枪鱼运上岸"><img data-asset="freezer" alt="浙江舟山渔民准备将金枪鱼运上岸"></button>
-    <figcaption><span>浙江舟山渔民准备将金枪鱼运上岸</span><small>运输船冷库 · 教材第15页</small></figcaption></figure></div>
+    <figcaption><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></figcaption></figure></div>
     <div>
-      <p>古人用腌制、风干和天然冰保存食物。20世纪20年代以来，速冻技术、冷冻设备和包装不断进步。</p>
-      <h2>沿途点亮五个低温环节</h2>
+      <p>{{text:paragraph-1}}</p>
+      <h2>{{text:heading-1}}</h2>
       <div class="cold-steps" role="group" aria-label="冷链环节">
         <button data-cold="0" aria-pressed="false">生产</button><button data-cold="1" aria-pressed="false">贮藏</button><button data-cold="2" aria-pressed="false">运输</button><button data-cold="3" aria-pressed="false">销售</button><button data-cold="4" aria-pressed="false">消费前</button>
       </div>
@@ -640,14 +640,14 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
       <p id="cold-result" aria-live="polite"></p>
     </div>
   </div>
-  <p class="source">2010年，中国颁布《农产品冷链物流发展规划》。　教材第15页 · 冷链物流与日常生活</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="security" data-chapter="3" aria-labelledby="security-title" hidden>
-    <header class="slide-heading"><h1 id="security-title" tabindex="-1">粮食增产了，为什么还要关注安全？</h1></header>
+    <header class="slide-heading"><h1 id="security-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split security-layout">
     <div>
-      <h2>中国粮食总产量</h2>
+      <h2>{{text:heading-1}}</h2>
       <div class="bars">
     
       <div class="bar-row"><div><span>1978年</span><strong data-value="30476.5">30,476.5 万吨</strong></div>
@@ -657,67 +657,67 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
         <div class="bar-track" aria-hidden="true"><div style="width:100%"></div></div>
       </div>
   </div>
-      <p class="case-note">在政策支持、制度创新和农业科技进步的推动下，2025年中国粮食总产量约为1978年的<strong>2.35倍</strong>。</p>
+      <p class="case-note">{{text:paragraph-1}}<strong>{{text:paragraph-2}}</strong>{{text:paragraph-3}}</p>
       <div class="drought"><button data-image="fao" aria-label="放大联合国粮食及农业组织徽标"><img data-asset="fao" alt="联合国粮食及农业组织徽标"></button>
-        <p>1982—1984年，旱灾波及撒哈拉以南非洲36个国家，整个地区至少缺粮<strong>1,840万吨</strong>。各国怎样合作救济灾民？</p>
+        <p>{{text:paragraph-4}}<strong>{{text:paragraph-5}}</strong>{{text:paragraph-6}}</p>
       </div>
     </div>
     <div class="security-cases">
-      <section class="question" data-question="hunger"><h2>旱灾导致粮食短缺，首先关系到哪种安全？</h2><div class="choices" role="group" aria-label="选择判断">
+      <section class="question" data-question="hunger"><h2>{{text:heading-2}}</h2><div class="choices" role="group" aria-label="选择判断">
     <button type="button" aria-pressed="false" data-choice="0" data-correct="true" data-explanation="增产和储备有助于缓解短缺。面对灾害，2009年《宣言》强调“国际合作和团结的重要性”。">粮食安全</button><button type="button" aria-pressed="false" data-choice="1" data-correct="false" data-explanation="看看问题的起因。旱灾造成当地可供食用的粮食不足。">食品安全</button>
     </div><p class="feedback" aria-live="polite"></p></section>
-      <section class="question" data-question="quality"><h2>粮食充足，食品却在运输中受到污染，问题在哪里？</h2><div class="choices" role="group" aria-label="选择判断">
+      <section class="question" data-question="quality"><h2>{{text:heading-3}}</h2><div class="choices" role="group" aria-label="选择判断">
     <button type="button" aria-pressed="false" data-choice="0" data-correct="false" data-explanation="先判断风险来自供应量还是食品质量。">粮食安全</button><button type="button" aria-pressed="false" data-choice="1" data-correct="true" data-explanation="为保护健康，《食品安全法》第三十四条禁止经营“被包装材料、容器、运输工具等污染的食品、食品添加剂”。">食品安全</button>
     </div><p class="feedback" aria-live="polite"></p></section>
     </div>
   </div>
-  <p class="callout">粮食安全关乎能否稳定获得足够的食物，食品安全关乎吃下的食物是否危害健康。</p>
-  <p class="source">教材第15—17页 · 《世界粮食安全首脑会议宣言》（2009年）、教材所引《中华人民共和国食品安全法》（2018年修正）</p>
+  <p class="callout">{{text:paragraph-7}}</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="china-action" data-chapter="3" aria-labelledby="china-action-title" hidden>
-    <header class="slide-heading"><h1 id="china-action-title" tabindex="-1">中国怎样让人们吃得饱、吃得安全？</h1></header>
+    <header class="slide-heading"><h1 id="china-action-title" tabindex="-1">{{text:title}}</h1></header>
     
   <div class="split action-layout">
     <section>
-      <h2>保障粮食安全</h2>
+      <h2>{{text:heading-1}}</h2>
       <dl>
-        <dt>立足国内，保障供给</dt>
-        <dd>1996年，中国发布《中国的粮食问题》白皮书，提出立足国内资源、实现粮食基本自给的方针。</dd>
-        <dt>完善制度，推动增产</dt>
-        <dd>制定保障粮食安全的法律法规，通过政策支持、制度创新和农业科技进步提高粮食产量。</dd>
-        <dt>参与国际粮食援助</dt>
-        <dd>2005年，中国对外提供粮食援助<strong>57.7万吨</strong>，占当年全球粮食援助总量的<strong>6.9%</strong>，仅次于美国和欧盟。</dd>
+        <dt>{{text:term-1}}</dt>
+        <dd>{{text:definition-1}}</dd>
+        <dt>{{text:term-2}}</dt>
+        <dd>{{text:definition-2}}</dd>
+        <dt>{{text:term-3}}</dt>
+        <dd>{{text:definition-3}}<strong>{{text:definition-4}}</strong>{{text:definition-5}}<strong>{{text:definition-6}}</strong>{{text:definition-7}}</dd>
       </dl>
     </section>
     <section>
-      <h2>保障食品安全</h2>
+      <h2>{{text:heading-2}}</h2>
       <dl>
-        <dt>立法规范食品生产经营</dt>
-        <dd>2009年，全国人大常委会通过《中华人民共和国食品安全法》，此后又对这部法律作了修订。</dd>
-        <dt>加强监管，落实责任</dt>
-        <dd>实行最严谨的标准、最严格的监管、最严厉的惩罚、最严肃的问责。</dd>
+        <dt>{{text:term-4}}</dt>
+        <dd>{{text:definition-8}}</dd>
+        <dt>{{text:term-5}}</dt>
+        <dd>{{text:definition-9}}</dd>
       </dl>
-      <h3>选一个案例，查阅第三十四条</h3>
+      <h3>{{text:heading-3}}</h3>
       <div class="segmented" role="group" aria-label="查阅食品安全法案例">
         <button data-law="0" aria-pressed="true">农药残留超标</button><button data-law="1" aria-pressed="false">运输中受污染</button><button data-law="2" aria-pressed="false">虚标生产日期</button>
       </div>
       <p class="callout" id="law-result" aria-live="polite">第（二）项　农药残留超过食品安全标准限量的食品，禁止生产经营。</p>
     </section>
   </div>
-  <p class="callout">单元回顾　从驯化、跨洲引种到现代生产和冷链，哪两项进步改变了你今天的午餐？</p>
-  <p class="source">教材第16—17页 · 《2005年度国际粮食援助监测报告》及《中华人民共和国食品安全法》（2018年修正）第三十四条节选整理</p>
+  <p class="callout">{{text:paragraph-1}}</p>
+  <p class="source">{{text:source-1}}</p>
   </section>
 <section class="slide" id="recap-3" data-chapter="3" aria-labelledby="recap-3-title" hidden>
-    <header class="slide-heading"><h1 id="recap-3-title" tabindex="-1">第3课小结　现代食物的生产、储备与食品安全</h1></header>
+    <header class="slide-heading"><h1 id="recap-3-title" tabindex="-1">{{text:title}}</h1></header>
     
     <div class="lesson-summary">
-      <p class="objective"><b>课标 2.1</b>　比较农业、渔业和储备技术的进步，认识消除饥饿与保障食品安全的意义。<span>教材第13—17页</span></p>
+      <p class="objective"><b>{{text:paragraph-1}}</b>　{{text:paragraph-2}}<span>{{text:paragraph-3}}</span></p>
       <div class="split">
-        <section><h2>怎样生产更多、保存更久？</h2><ul><li>机械化提高劳动效率，温室延长生产季节，规模化养殖增加肉蛋奶供应。</li><li>杂交育种提高单产。2014年，中国超级杂交水稻百亩试验田平均亩产突破1,000千克。</li><li>渔船和网具不断改进，水产养殖从淡水扩展到海水，向机械化、集约化发展。</li><li>粮仓从百吨级发展到万吨级，低温、低氧储粮减少损耗，冷链让生鲜运得更远。</li></ul></section><section><h2>怎样吃得饱、吃得安全？</h2><ul><li>粮食安全关注能否稳定获得足够的食物。人口增长、耕地减少和灾害都可能加剧短缺。</li><li>中国立足国内，靠政策、制度和科技创新促进增产。2005年对外援粮57.7万吨。</li><li>食品安全关注食物是否危害健康。农药残留超标、违规添加和运输污染都可能带来风险。</li><li>2009年中国通过《食品安全法》，此后多次修订，强调严格标准、监管、惩罚和问责。</li></ul></section>
+        <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
       </div>
       <div class="reflection">
-        <label class="write-label" for="summary-response-3">用一句话解释，为什么粮食增产后仍需重视储备、国际合作和食品监管？</label><textarea id="summary-response-3" data-write rows="2"></textarea>
-        <details class="answer"><summary>查看一句话结论</summary><div><p>增产和储备有助于稳定供给，国际合作能缓解局部粮荒，严格监管食品生产和流通则能保护人们的健康。</p></div></details>
+        <label class="write-label" for="summary-response-3">{{text:prompt-1}}</label><textarea id="summary-response-3" data-write rows="2"></textarea>
+        <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-4}}</p></div></details>
       </div>
     </div>
   </section></main>

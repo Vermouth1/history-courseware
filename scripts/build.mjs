@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { findSlides, renderUnitContent } from './content.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'utf8');
@@ -14,13 +15,13 @@ function adapt(html, unit, path, usedNumbers) {
   assert(/<\/body>/i.test(html), path + ' 缺少 </body>');
   if (!unit.lessons.length) return html;
   assert(html.includes('function openSlide(') && html.includes('class="brand"'), path + ' 与分课模板不符');
-  const slides = [...html.matchAll(/<section class="slide" id="([^"]+)" data-chapter="(\d+)"/g)];
+  const slides = findSlides(html);
   const chapters = new Map();
-  for (const [, id, number] of slides) {
+  for (const { id, lesson } of slides) {
     assert(validId(id), path + ' 页面标识错误 ' + id);
-    if (!chapters.has(+number)) chapters.set(+number, id);
+    if (!chapters.has(lesson)) chapters.set(lesson, id);
   }
-  assert.equal(new Set(slides.map(m => m[1])).size, slides.length, path + ' 页面标识重复');
+  assert.equal(new Set(slides.map(slide => slide.id)).size, slides.length, path + ' 页面标识重复');
   for (const lesson of unit.lessons) {
     const n = lesson.number;
     assert(Number.isInteger(n) && n > 0 && lesson.title?.trim(), path + ' 课次或标题有误');
@@ -45,7 +46,10 @@ function book(id) {
     assert(!files.has(unit.href), stem + ' 单元重复');
     unit.lessons ??= [];
     assert(Array.isArray(unit.lessons), stem + ' 课次应为数组');
-    files.set(unit.href, adapt(read(unit.href), unit, unit.href, numbers));
+    const contentPath = stem + '.content.json';
+    const content = existsSync(contentPath) ? JSON.parse(read(contentPath)) : undefined;
+    const rendered = renderUnitContent(read(unit.href), content, unit.id, contentPath);
+    files.set(unit.href, adapt(rendered, unit, unit.href, numbers));
     if (existsSync(stem + '.webp')) {
       unit.cover = stem + '.webp';
       files.set(unit.cover, readFileSync(unit.cover));

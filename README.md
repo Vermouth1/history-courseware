@@ -22,15 +22,31 @@ npm run package   # 重新构建并生成上传包
 | 位置 | 维护内容 |
 | --- | --- |
 | books/economy/book.json | 教材、单元顺序、课号和标题 |
-| books/economy/unit-01.html、unit-02.html | 两份独立课件，可直接替换同名源文件 |
+| books/economy/unit-01.content.json、unit-02.content.json | 两个单元的可编辑文字，按页面和课次组织 |
+| books/economy/unit-01.html、unit-02.html | 两个单元的模板，包含布局、图片、地图和答题逻辑 |
 | books/economy/同名.webp | 可选封面，当前选自对应课件的教材插图 |
 | src/index.html、library.css、library.js | 目录页面、搜索、卡片和列表视图 |
 | src/course.js | 在分课模板的发布副本中提供返回入口和页内链接 |
 | scripts/build.mjs | 校验课次，生成目录，按清单收集文件并打包 |
+| scripts/content.mjs | 校验课件内容并填入模板，可供将来的预览和发布流程复用 |
+
+## 编辑现有课件
+
+1. 在对应单元的 `.content.json` 中，按页面标题或 `id` 找到要改的页面，修改 `fields` 中的文字。标题、正文、图注、小结和表格内容等可以单独维护。比如第二课小结的页面标识是 `recap-2`。
+2. 执行 `npm run build`，在 `dist/index.html` 中打开该课检查。修改套用到最终 HTML 时会转义文本，保留模板的标记和事件。
+3. 通过 Git 自动部署的项目，提交并推送改动即可触发构建。直接上传的项目执行 `npm run package` 后上传新的 ZIP。
+
+保持已有页面 ID、课次及字段名稳定。模板中的 `{{text:字段名}}` 写在页面正文的元素文本位置，用于引用该页 `fields`。构建会校验缺少的字段、额外的字段和页面错配。图片、页面布局、交互生成的文字和判题规则仍在模板中维护。
+
+## 以后接入教师在线编辑
+
+编辑数据使用 `schemaVersion`、`unitId`、`pages`。每个页面包含稳定的 `id`、`lesson` 和 `fields`。当前数据从 Git 中读取，模板与渲染器由工程维护。
+
+以后可以把同一格式的内容保存为草稿，为每个草稿记录版本。教师预览时用可信模板调用同一个渲染器，确认后发布该版本。课件库仍可读取静态发布产物。登录、编辑权限、草稿保存和发布入口在接入时实现。调整页面数量或顺序、换图、修改交互规则需要扩展内容模型。
 
 ## 扩充目录
 
-1. 在教材目录放入新的单文件 HTML，可选配同名 WebP。文件名使用小写字母、数字和连字符。保持已有文件名稳定，方便重复使用链接。
+1. 在教材目录放入新的单文件 HTML，可选配同名 WebP。需要让正文独立维护时，给 HTML 添加正文文本标记并配同名 `.content.json`。文件名使用小写字母、数字和连字符。保持已有文件名稳定，方便重复使用链接。
 2. 在该教材 book.json 的 units 数组中照现有结构增加一项。id 填文件名去掉扩展名的部分，label 为单元序号，title 为单元标题。lessons 逐条填写数字课号 number 和课名 title。教材内课号不可重复。
 3. 沿用当前分课模板时保留 `<section class="slide" id="页面标识" data-chapter="课号">` 的属性顺序、`.top .brand` 和 `openSlide`。构建时会自动选取各课首个页面。其他独立 HTML 可以省略 lessons，仅提供封面入口，使用浏览器后退回目录。只收录可信且资源内嵌的 HTML。
 4. 执行 `npm run package`。打开 dist 首页，核对单元数、课次、跳转和小结，确认后上传。

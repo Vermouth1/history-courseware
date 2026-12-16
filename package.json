@@ -4,6 +4,7 @@
   "private": true,
   "engines": { "node": ">=18" },
   "scripts": {
+    "test": "node --test scripts/content.test.mjs",
     "build": "node scripts/build.mjs",
     "package": "node scripts/build.mjs --zip"
   }
