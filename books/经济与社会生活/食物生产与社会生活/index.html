@@ -340,6 +340,17 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
 #review textarea { min-height:3em; display:block; font-size:.81em }
 #review .answer { margin-top:.4em }
 #review .answer > div { margin-top:.18em }
+.practice { margin-top:1em; border-top:1px solid var(--line); padding-top:.62em }
+.practice > summary { color:var(--green); cursor:pointer; font-weight:750; padding:.32em 0 }
+.practice > section { margin-top:.68em; padding:.8em; border:1px solid var(--line); border-radius:5px; background:var(--surface) }
+.practice .question h2, .practice .write-label { line-height:1.55 }
+.practice .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.practice .choices button { font-size:.83em }
+.practice .quote { background:var(--paper); margin:.62em 0 }
+.practice .quote :is(h2,h3) { font-size:.87em; color:var(--green); margin:0 0 .34em }
+.practice .quote blockquote { font-size:.83em }
+.practice-map { display:block; width:min(100%,34em); margin:.6em 0; padding:0; cursor:zoom-in }
+.practice-map img { display:block; width:100%; height:auto }
 @media(min-width:821px) and (max-height:820px) {
   .slide[data-chapter="1"] { padding-block:18px }
   .slide[data-chapter="1"] .slide-heading { margin-bottom:13px }
@@ -357,6 +368,7 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
 @media(max-width:620px) {
   #early .process button { height:100% }
   #changes .segmented button { padding:.4em .35em }
+  .practice .choices { grid-template-columns:1fr }
 }
 
 .lesson-summary .objective { display:flex; align-items:baseline; gap:.85em; color:var(--muted); font-size:.81em; margin:0 0 .92em }
@@ -430,6 +442,32 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   <section class="question" data-question="nature"><h2>{{text:heading-3}}</h2><div class="choices" role="group" aria-label="选择判断">
     <button type="button" aria-pressed="false" data-choice="0" data-correct="true" data-explanation="教材说的是“初步改变”纯粹依赖自然资源，并非完全摆脱自然。">错误</button><button type="button" aria-pressed="false" data-choice="1" data-correct="false" data-explanation="农业仍受气候、土壤、水源等自然条件制约。">正确</button>
     </div><p class="feedback" aria-live="polite"></p></section>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-3">
+      <h2 id="practice-3-title">{{text:practice-3-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-3-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="材料没有讨论地区之间的交流。">{{text:practice-3-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="true" data-explanation="答案为 B。材料用文明的衰落说明农业对文明延续的重要性。">{{text:practice-3-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="false" data-explanation="材料没有比较各地区的农业特点。">{{text:practice-3-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="材料没有讨论文明发展的多样性。">{{text:practice-3-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：B</strong></p><p>{{text:practice-3-analysis}}</p></div></details>
+    </section>
+    <section aria-labelledby="practice-11-title">
+      <h2 id="practice-11-title">{{text:practice-11-title}}</h2>
+      <article class="quote">
+        <h3>{{text:practice-11-material-1}}</h3>
+        <blockquote>{{text:practice-11-excerpt-1}}</blockquote>
+        <p class="note">{{text:practice-11-source-1}}</p>
+      </article>
+      <label class="write-label" for="practice-11-response-1">{{text:practice-11-question-1}}</label>
+      <textarea id="practice-11-response-1" data-write rows="2"></textarea>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>参考答案</strong></p><p>{{text:practice-11-answer-1}}</p><p><strong>解析</strong></p><p>{{text:practice-11-analysis-1}}</p></div></details>
+    </section>
+    <p class="source">{{text:practice-standard}}</p>
+  </details>
   </section>
 <section class="slide" id="farming" data-chapter="1" aria-labelledby="farming-title" hidden>
     <header class="slide-heading"><h1 id="farming-title" tabindex="-1">{{text:title}}</h1></header>
@@ -438,6 +476,34 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   <p class="map-time" data-time></p>
   <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
   <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-5">
+      <h2 id="practice-5-title">{{text:practice-5-question}}</h2>
+      <button type="button" class="practice-map" data-image="practice-map" aria-haspopup="dialog" aria-label="放大农耕畜牧的产生及其传播示意图">
+        <img data-asset="practice-map" alt="农耕畜牧的产生及其传播示意图">
+      </button>
+      <div class="choices" role="group" aria-labelledby="practice-5-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="图中没有标示国家形成与农业出现的先后。">{{text:practice-5-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="图中也标示了非洲和美洲的早期农耕畜牧。">{{text:practice-5-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="true" data-explanation="答案为 C。图中各地栽培的作物和驯养的家畜各有特点。">{{text:practice-5-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="图中的箭头表示农作物、家畜的传播方向。">{{text:practice-5-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：C</strong></p><p>{{text:practice-5-analysis}}</p></div></details>
+    </section>
+    <section aria-labelledby="practice-11-material-2">
+      <article class="quote">
+        <h2 id="practice-11-material-2">{{text:practice-11-material-2}}</h2>
+        <blockquote>{{text:practice-11-excerpt-2}}</blockquote>
+        <p class="note">{{text:practice-11-source-2}}</p>
+      </article>
+      <label class="write-label" for="practice-11-response-2">{{text:practice-11-question-2}}</label>
+      <textarea id="practice-11-response-2" data-write rows="2"></textarea>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>参考答案</strong></p><p>{{text:practice-11-answer-2}}</p><p><strong>解析</strong></p><p>{{text:practice-11-analysis-2}}</p></div></details>
+    </section>
+    <p class="source">{{text:practice-standard}}</p>
+  </details>
   </section>
 <section class="slide" id="relations" data-chapter="1" aria-labelledby="relations-title" hidden>
     <header class="slide-heading"><h1 id="relations-title" tabindex="-1">{{text:title}}</h1></header>
@@ -475,6 +541,20 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   <p class="map-time" data-time></p>
   <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
   <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-wheat">
+      <h2 id="practice-wheat-title">{{text:practice-wheat-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-wheat-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="马铃薯原产美洲。">{{text:practice-wheat-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="辣椒原产美洲。">{{text:practice-wheat-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="true" data-explanation="答案为 C。小麦由欧洲移民带到美洲。">{{text:practice-wheat-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="玉米原产美洲。">{{text:practice-wheat-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：C</strong></p><p>{{text:practice-wheat-analysis}}</p></div></details>
+    </section>
+  </details>
   </section>
 <section class="slide" id="routes" data-chapter="2" aria-labelledby="routes-title" hidden>
     <header class="slide-heading"><h1 id="routes-title" tabindex="-1">{{text:title}}</h1></header>
@@ -518,6 +598,46 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
     </div>
   </div>
   <p class="source">{{text:source-1}}</p>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-diet">
+      <h2 id="practice-diet-title">{{text:practice-diet-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-diet-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="题中作物来自美洲。">{{text:practice-diet-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="材料说的是饮食变化，没有提供工业化的证据。">{{text:practice-diet-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="true" data-explanation="答案为 C。外来作物增加了食物种类，丰富了营养和口味。">{{text:practice-diet-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="材料没有比较亚欧贸易的各种商品。">{{text:practice-diet-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：C</strong></p><p>{{text:practice-diet-analysis}}</p></div></details>
+    </section>
+    <section aria-labelledby="practice-chocolate-title">
+      <h2 id="practice-chocolate-title">{{text:practice-chocolate-title}}</h2>
+      <figure class="quote">
+        <blockquote>
+          <p>{{text:practice-chocolate-material-1}}</p>
+          <p>{{text:practice-chocolate-material-2}}</p>
+          <p>{{text:practice-chocolate-material-3}}</p>
+        </blockquote>
+        <figcaption class="note">{{text:practice-chocolate-source}}</figcaption>
+      </figure>
+      <label class="write-label" for="practice-chocolate-response">{{text:practice-chocolate-question}}</label>
+      <textarea id="practice-chocolate-response" data-write rows="4"></textarea>
+      <details class="answer">
+        <summary>{{text:practice-answer-label}}</summary>
+        <div>
+          <p><strong>参考示例</strong></p>
+          <p>{{text:practice-chocolate-answer-1}}</p>
+          <p>{{text:practice-chocolate-answer-2}}</p>
+          <p>{{text:practice-chocolate-answer-3}}</p>
+          <p>{{text:practice-chocolate-answer-4}}</p>
+          <p><strong>解析</strong></p>
+          <p>{{text:practice-chocolate-analysis}}</p>
+        </div>
+      </details>
+    </section>
+    <p class="source">{{text:practice-standard}}</p>
+  </details>
   </section>
 <section class="slide" id="material" data-chapter="2" aria-labelledby="material-title" hidden>
     <header class="slide-heading"><h1 id="material-title" tabindex="-1">{{text:title}}</h1></header>
@@ -540,7 +660,20 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
     </div>
   </div>
   <details class="answer"><summary>{{text:prompt-1}}</summary><div><p>{{text:paragraph-2}}</p><p>{{text:paragraph-3}}</p></div></details>
-
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-woodland">
+      <h2 id="practice-woodland-title">{{text:practice-woodland-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-woodland-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="材料没有交代改种玉米后温饱问题是否解决。">{{text:practice-woodland-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="材料同时列举了洋芋、荞麦等其他作物。">{{text:practice-woodland-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="false" data-explanation="材料没有描述商品交易。">{{text:practice-woodland-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="true" data-explanation="答案为 D。“深林剪伐殆尽”直接反映了开垦对环境的冲击。">{{text:practice-woodland-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：D</strong></p><p>{{text:practice-woodland-analysis}}</p></div></details>
+    </section>
+  </details>
   </section>
 <section class="slide" id="recap-2" data-chapter="2" aria-labelledby="recap-2-title" hidden>
     <header class="slide-heading"><h1 id="recap-2-title" tabindex="-1">{{text:title}}</h1></header>
@@ -570,6 +703,20 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   </div>
   <p class="process-detail" id="tech-result" aria-live="polite">冬天透光保温，夏天遮阳降温。人们在不同季节都能吃到更多种类的蔬果。</p>
   <p class="source">{{text:source-1}}</p>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-farms">
+      <h2 id="practice-farms-title">{{text:practice-farms-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-farms-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="true" data-explanation="答案为 A。农场减少、平均面积扩大，反映农业经营趋向集约。">{{text:practice-farms-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="题干没有提供农产品销售或市场交易的信息。">{{text:practice-farms-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="false" data-explanation="农场面积的变化无法说明自动化设备是否普及。">{{text:practice-farms-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="农场数量减少、平均面积扩大，表明土地经营更集中。">{{text:practice-farms-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：A</strong></p><p>{{text:practice-farms-analysis}}</p></div></details>
+    </section>
+  </details>
   </section>
 <section class="slide" id="harvest" data-chapter="3" aria-labelledby="harvest-title" hidden>
     <header class="slide-heading"><h1 id="harvest-title" tabindex="-1">{{text:title}}</h1></header>
@@ -599,6 +746,20 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
     </div>
   </div>
   <p class="source">{{text:source-1}}</p>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-breeding">
+      <h2 id="practice-breeding-title">{{text:practice-breeding-question}}</h2>
+      <div class="choices" role="group" aria-labelledby="practice-breeding-title">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="材料给出的是新品种和亩产数据，没有提供农机使用情况。">{{text:practice-breeding-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="false" data-explanation="亩产提高有助于缓解饥饿，材料未提供全球饥饿状况的数据。">{{text:practice-breeding-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="true" data-explanation="答案为 C。四个实例都体现了育种突破带来的单产提高。">{{text:practice-breeding-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="几项育种成果不足以判断各国农业现代化的整体水平。">{{text:practice-breeding-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：C</strong></p><p>{{text:practice-breeding-analysis}}</p></div></details>
+    </section>
+  </details>
   </section>
 <section class="slide" id="storage" data-chapter="3" aria-labelledby="storage-title" hidden>
     <header class="slide-heading"><h1 id="storage-title" tabindex="-1">{{text:title}}</h1></header>
@@ -673,6 +834,21 @@ dialog.original img { width:min(89vw,1450px); max-height:72vh }
   </div>
   <p class="callout">{{text:paragraph-7}}</p>
   <p class="source">{{text:source-1}}</p>
+  <details class="practice" open>
+    <summary>{{text:practice-title}}</summary>
+    <section class="question" data-question="practice-food-security">
+      <h2 id="practice-food-security-title">{{text:practice-food-security-question}}</h2>
+      <p id="practice-food-security-factors">{{text:practice-food-security-factor-1}}<br>{{text:practice-food-security-factor-2}}<br>{{text:practice-food-security-factor-3}}<br>{{text:practice-food-security-factor-4}}</p>
+      <div class="choices" role="group" aria-labelledby="practice-food-security-title" aria-describedby="practice-food-security-factors">
+        <button type="button" aria-pressed="false" data-choice="a" data-correct="false" data-explanation="③科技发展在本题中是缓解粮食压力的因素，④才是题目所问的原因之一。">{{text:practice-food-security-a}}</button>
+        <button type="button" aria-pressed="false" data-choice="b" data-correct="true" data-explanation="答案为 B。耕地减少、人口增长和城市化加速都会给粮食供需带来压力。">{{text:practice-food-security-b}}</button>
+        <button type="button" aria-pressed="false" data-choice="c" data-correct="false" data-explanation="③不符合题意。再考虑人口增长怎样影响食物需求。">{{text:practice-food-security-c}}</button>
+        <button type="button" aria-pressed="false" data-choice="d" data-correct="false" data-explanation="③不符合题意。再考虑耕地减少怎样影响粮食生产。">{{text:practice-food-security-d}}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>{{text:practice-answer-label}}</summary><div><p><strong>答案：B</strong></p><p>{{text:practice-food-security-analysis}}</p></div></details>
+    </section>
+  </details>
   </section>
 <section class="slide" id="china-action" data-chapter="3" aria-labelledby="china-action-title" hidden>
     <header class="slide-heading"><h1 id="china-action-title" tabindex="-1">{{text:title}}</h1></header>
@@ -961,6 +1137,7 @@ const prompts = {
   greece: '希腊种植葡萄、橄榄，加工葡萄酒和橄榄油。',
   rome: '地中海地区种植谷物、橄榄和葡萄，农业生产中使用奴隶劳动。',
   america: '除贵族私有土地外，还有村社公有土地。每个家庭的主人可分得一块份地，终身使用。',
+  'practice-map': '比较图中不同地区的农作物和家畜。',
   potato: '结合绘图的年代，回忆欧洲从何时开始推广食用马铃薯。',
   ming: '明代本草已经画出玉米。要证明种植范围扩大，还需要什么证据？',
   qing: '比较明清两幅玉米图。教材说玉米在哪一时期得到大规模推广？',

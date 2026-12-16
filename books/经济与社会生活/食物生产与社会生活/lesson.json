@@ -26044,6 +26044,11 @@
       5,
       "16世纪的速写"
     ],
+    "practice-map": [
+      "农耕畜牧的产生及其传播示意图",
+      null,
+      "第3题配图"
+    ],
     "potato": [
       "英国人于16世纪绘制的马铃薯图",
       8,
@@ -26125,6 +26130,7 @@
     "greece": "images/greece.webp",
     "rome": "images/rome.webp",
     "america": "images/america.webp",
+    "practice-map": "images/practice-map.jpg",
     "potato": "images/potato.webp",
     "ming": "images/ming.webp",
     "qing": "images/qing.webp",
