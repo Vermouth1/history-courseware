@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三单元 商业贸易与日常生活</title><style>:root {
+  color-scheme: light;
+  --paper:#f8f4e9; --surface:#fffcf4; --ink:#222c26; --muted:#536057;
+  --green:#1f4133; --green-light:#e3ebda; --rust:#833e2e; --line:#d3cbbb;
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html, body { margin:0; height:100% }
+body { display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:var(--paper); color:var(--ink); font-family:var(--sans) }
+button, textarea { font:inherit; color:inherit }
+button { border:1px solid var(--line); border-radius:5px; background:var(--surface); padding:.46em .8em; cursor:pointer }
+button:hover:not(:disabled) { border-color:var(--rust); background:#f1e6d7 }
+button:disabled { opacity:.45; cursor:default }
+:focus-visible { outline:3px solid #9a4936; outline-offset:3px }
+h1:focus { outline:none }
+p { margin:0 0 .64em; line-height:1.56 }
+p:last-child { margin-bottom:0 }
+h2 { font-size:1em; margin:0 0 .45em }
+figure, blockquote { margin:0 }
+.top, .bottom {
+  min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  background:var(--surface); padding:8px clamp(14px,4vw,70px); font-size:15px;
+}
+.top { border-bottom:1px solid var(--line) }
+.bottom { border-top:1px solid var(--line) }
+.brand, .controls, .bottom nav { display:flex; align-items:center; gap:10px }
+.brand span { padding:.28em .55em; color:#fff8e9; background:var(--green); font:700 16px var(--serif) }
+.brand strong { color:var(--green); font-size:16px }
+#position { color:var(--muted); font-variant-numeric:tabular-nums }
+.sections button { background:transparent; border-color:transparent; padding:.4em .65em }
+.sections button[aria-pressed=true] { color:var(--green); background:var(--green-light) }
+#stage { overflow:auto; scrollbar-gutter:stable }
+.slide { width:min(100%,1560px); margin-inline:auto; padding:clamp(20px,4vh,44px) clamp(20px,5vw,78px); font-size:clamp(19px,1.65vw,28px) }
+.slide-heading { margin:0 0 clamp(15px,2.7vh,28px) }
+h1 { font:750 clamp(34px,3.6vw,60px)/1.16 var(--serif); letter-spacing:-.025em; margin:0 }
+.note, .source { color:var(--muted); font-size:.68em; line-height:1.42 }
+.source { border-top:1px solid var(--line); margin:1em 0 0; padding-top:.64em }
+.lede { font-size:1.04em }
+.primary { background:var(--green); border-color:var(--green); color:#fff9eb; font-weight:700 }
+.primary:hover:not(:disabled) { background:#315941; border-color:#315941 }
+.subtle { font-size:.72em; padding:.35em .6em; text-align:left; color:var(--green) }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,3vw,42px); align-items:start }
+.figure { min-width:0 }
+.figure button { display:block; width:100%; border:0; padding:0; background:#efe9da; overflow:hidden }
+.figure img { display:block; width:100%; height:clamp(125px,24vh,300px); object-fit:contain }
+.figure figcaption { display:grid; gap:4px; margin-top:.45em; font-weight:650; font-size:.78em }
+.figure figcaption small { color:var(--muted); font-weight:400; font-size:.82em }
+.evidence-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,3vw,36px); margin-bottom:.65em }
+.quote {
+  background:var(--surface); padding:.85em .95em; border:1px solid var(--line); border-radius:4px;
+}
+.quote { border-left:4px solid #ab684d }
+.quote h2 { color:var(--green) }
+.quote blockquote { font-family:var(--serif); font-size:.95em; line-height:1.62 }
+.quote .note { margin-top:.6em }
+.answer { margin:.7em 0 0; font-size:.83em }
+.answer summary { color:var(--rust); cursor:pointer; padding:.23em 0; font-weight:750 }
+.answer > div { background:#efe8d8; margin:.45em 0 0; border-left:3px solid #a87e50; padding:.65em .8em }
+.question h2 { font-size:.9em }
+.choices, .segmented, .location-list, .sequence-controls { display:flex; flex-wrap:wrap; gap:7px }
+.choices button, .segmented button, .sequence-controls button { font-size:.73em }
+.choices button { text-align:left }
+[aria-pressed=true]:is(button) { background:var(--green-light); color:var(--green); border-color:#647d62; font-weight:700 }
+.feedback { font-size:.76em; margin:.45em 0 0; line-height:1.43 }
+.feedback:not(:empty) { padding:.52em .68em; background:#f2e8d3; border-left:3px solid #a56832 }
+.feedback.correct { background:#e6eddd; border-color:#507050 }
+.process { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:1em 0 .6em; padding:0; gap:12px }
+.process button { width:100%; min-height:2.6em; text-align:center; font-size:.9em }
+.process-detail { background:#e7eddf; border-left:4px solid var(--green); padding:.55em .85em; font-size:.94em }
+.callout { color:var(--green); font-size:.86em; border-left:3px solid #6a8060; background:#edf0e4; padding:.55em .75em; margin:.72em 0 0 }
+.transition-pair { display:grid; grid-template-columns:1fr auto 1fr; gap:15px; align-items:center; margin:.7em 0 }
+.transition-pair article { min-height:7em; align-self:stretch; padding:.8em; background:#f0e8d8; border:1px solid var(--line) }
+.transition-pair article:last-child { background:#e7eddf }
+.transition-pair h2 { color:var(--green) }
+.map-time { font-size:.88em; margin:.47em 0 .58em; color:var(--muted) }
+.map-layout { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(240px,1fr); gap:clamp(14px,2vw,30px); align-items:start }
+.map-panel { min-width:0; background:#dce7e1; border:1px solid #aebfb1; overflow:hidden }
+.map-panel svg { display:block; width:100%; max-height:44vh; overflow:hidden }
+.map-legend { margin:0; padding:.4em .62em; border-top:1px solid #aebfb1; background:#ecf1e8; font-size:.58em }
+.land { fill:#ebddbf; stroke:#918a72; stroke-width:.7 }
+.gridline { stroke:#92a99f; stroke-width:.65; stroke-dasharray:3 4 }
+.river { fill:none; stroke:#236c7c; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.route { fill:none; stroke:#a3472f; stroke-width:2.6; stroke-dasharray:6 3 }
+.marker { cursor:pointer }
+.marker-hit { fill:transparent }
+.marker-dot { fill:#37634c; stroke:#fff8e9; stroke-width:2 }
+.marker.selected .marker-dot, .marker:hover .marker-dot, .marker:focus .marker-dot { fill:#a34e32; stroke:#fff; stroke-width:3 }
+.map-label { font:700 13px var(--sans); fill:#263d31; paint-order:stroke; stroke:#f7f4e6; stroke-width:3.3px; stroke-linejoin:round; pointer-events:none }
+.location-list button { padding:.35em .47em; font-size:.7em }
+[data-map-info] { border-top:1px solid var(--line); margin:.68em 0 0; padding:.58em 0 0 }
+[data-map-info] h2 { font-size:.82em; color:var(--green) }
+[data-map-info] p { font-size:.88em; margin-bottom:.44em }
+[data-map-info] p.note { font-size:.65em }
+.map-image { font-size:.74em }
+.relation-layout { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) }
+.sequence h2 { font-size:.94em }
+.sequence-options { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.sequence-options button { font-size:.8em; text-align:left }
+#sequence-result { display:grid; gap:.16em; padding-left:1.4em; margin:.55em 0; font-size:.79em; line-height:1.4 }
+#sequence-result:empty { display:none }
+#sequence-result button { border:0; background:#e8eee1; color:var(--green); padding:.24em .4em; text-align:left }
+#sequence-result p { margin:.08em 0 .15em; font-size:.86em }
+.sequence-controls { margin:.55em 0 }
+.write-label { display:block; margin:0 0 .65em; line-height:1.5; font-size:1em; font-weight:700; color:var(--green) }
+textarea { width:100%; border:1px solid #b4b5a4; background:var(--surface); border-radius:5px; resize:vertical; min-height:6em; font-size:.86em; padding:.55em }
+dialog { border:0; border-radius:5px; background:var(--surface); color:var(--ink); padding:16px; max-width:94vw; max-height:94vh }
+dialog::backdrop { background:#13221ad9 }
+dialog form { text-align:right; margin-bottom:10px }
+dialog img { display:block; width:min(78vw,1000px); max-height:62vh; object-fit:contain; margin:auto; background:#f0eadb }
+dialog .answer { max-width:min(78vw,1000px); font-size:clamp(16px,1.4vw,23px); line-height:1.45 }
+dialog figcaption { margin-top:.55em; color:var(--muted) }
+#goals-dialog { width:min(930px,92vw); padding:1.2em; font-size:clamp(18px,1.5vw,25px) }
+#goals-dialog form { float:right; font-size:.75em }
+#goals-dialog h2 { color:var(--green) }
+#goals-dialog .quote { clear:both; margin-top:.65em }
+.recap { margin:0 }
+.recap dt { color:var(--green); font-weight:750 }
+.recap dd { margin:.2em 0 .85em; line-height:1.55; font-size:.94em }
+.exit { background:var(--surface); border:1px solid var(--line); padding:1em }
+@media (max-width:820px) {
+  .top, .bottom { font-size:13px; min-height:48px }
+  .brand strong { font-size:14px }
+  .bottom .sections { display:none }
+  .slide { padding:22px clamp(16px,4vw,36px) }
+  .map-layout { grid-template-columns:1fr }
+  .map-panel svg { max-height:none }
+}
+@media (max-width:620px) {
+  .top, .brand, .controls { gap:6px; white-space:nowrap }
+  .brand strong { display:none }
+  .split { grid-template-columns:1fr; gap:14px }
+  .process { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  .transition-pair { grid-template-columns:1fr; gap:0 }
+  .transition-pair article { min-height:0 }
+  .transition-pair > span { transform:rotate(90deg); justify-self:center }
+  .evidence-grid { grid-template-columns:1fr }
+  .evidence-grid .figure button { width:40%; flex-shrink:0 }
+  .evidence-grid .figure { display:flex; align-items:center; gap:10px }
+  .evidence-grid .figure img { height:95px }
+  .evidence-grid figcaption { margin:0 }
+}
+
+.brand nav { display:flex; gap:5px }
+.brand [data-lesson] { white-space:nowrap; padding:.38em .78em }
+.brand [data-lesson][aria-pressed=true] { background:var(--green); color:#fffaf0 }
+
+.lede { font-size:.91em }
+.lede b,.body-text strong, .fields h2 { color:var(--rust) }
+.figure figcaption { display:flex; align-items:center; justify-content:space-between; gap:.45em; line-height:1.35 }
+.figure figcaption small { display:block; margin-top:.2em }
+.figure figcaption button { flex:none; width:auto; font-weight:500; font-size:.86em; padding:.35em .5em; background:var(--green-light); color:var(--green); border:1px solid #96a687 }
+.cols2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1em }
+[data-tabs] > .segmented { gap:.5em; margin-bottom:.72em }
+[data-tabs] > .segmented button { flex:1; font-size:.85em; padding:.51em .35em }
+[data-panel] { animation:show .18s ease-out }
+@keyframes show {from { opacity:.45 } to { opacity:1 }}
+@media(prefers-reduced-motion:reduce) { [data-panel] { animation:none } }
+.process-detail { line-height:1.55; font-size:.89em }
+.feature,.body-text { font-size:.91em; line-height:1.55 }
+.feature h2,.recap h2 { color:var(--green) }
+.feature .figure img { height:clamp(210px,35vh,410px) }
+.feature .cols2 .figure img { height:clamp(152px,28vh,310px) }
+.footline,.table-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.75em }
+.footline { border-top:1px solid var(--line); padding-top:.6em; margin-top:.72em }
+.footline span { margin-left:auto; color:var(--muted); font-size:.68em }
+.text-link { padding:0; border:0; background:none; color:var(--green); text-align:left; font-weight:650; text-decoration:underline; text-decoration-color:#9a6a47; text-underline-offset:.22em }
+.footline .text-link { font-size:.76em }
+.quote + .quote,.quote + p { margin-top:.68em }
+.question h2 { line-height:1.43 }
+.table-tools { justify-content:space-between; margin-bottom:.52em }
+.table-tools h2 { font-size:.91em; margin:0 }
+[data-recall] table { width:100%; border-collapse:collapse; font-size:.82em; table-layout:fixed; line-height:1.45 }
+[data-recall] th,[data-recall] td { padding:.64em .82em; text-align:left; border-bottom:1px solid var(--line) }
+[data-recall] thead th { background:var(--green); color:var(--surface) }
+[data-recall] thead th:first-child { width:29% }
+[data-recall] thead th:nth-child(2) { background:var(--rust); width:22% }
+[data-recall] tbody th { color:var(--green) }
+[data-recall] tbody tr:nth-child(odd) { background:var(--surface) }
+[data-recall] td.covered { position:relative; background:#f3e4d2; padding:0 }
+[data-reveal] { position:absolute; inset:0; width:100%; height:100%; padding:0 .3em; background:none; color:var(--rust); font-weight:700; border:0 }
+[data-reveal][aria-expanded=false] .solution,[data-reveal][aria-expanded=true] .cover { display:none }
+[data-reveal] .cover { font-size:1.2em }
+.milestones table { font-size:.78em }
+.milestones td,.milestones th { padding-block:.57em }
+#atlas { width:min(1240px,94vw); font-size:clamp(19px,1.65vw,25px); padding:1em }
+#atlas form { font-size:.75em; float:right }
+#atlas .map-time { clear:both }
+.map-layout { grid-template-columns:minmax(0,1.95fr) minmax(0,1fr) }
+.map-label { font-size:15px }
+.map-time { font-size:.83em }
+[data-map-info] p { font-size:.81em }
+[data-evidence] .segmented { margin-top:.75em }
+[data-evidence] .marked { background:#f4d59c; box-shadow:0 2px #a96332 }
+.fields { font-size:.89em }
+.fields h2 { margin-bottom:.16em }
+.recap { font-size:.87em; grid-template-columns: minmax(0, .82fr) minmax(0,1.25fr) }
+.recap .figure img { height:clamp(135px,22vh,260px) }
+.reflection { margin-top:.75em }
+.reflection .write-label { font-size:.85em; margin-bottom:.38em }
+.reflection textarea { min-height:2.75em; display:block; font-size:.82em; padding:.35em .6em }
+.reflection .answer { margin-top:.25em }
+.reflection .answer > div { margin-top:.2em; padding:.35em .55em }
+@media(min-width:821px) and (max-height:820px) {
+  .slide { padding-block:18px }
+  .slide-heading { margin-bottom:15px }
+  .source { margin-top:.7em }
+  #review .source { margin-top:.45em }
+}
+@media(max-width:820px) {
+  .map-layout,.split { grid-template-columns:1fr }
+  .brand strong { display:none }
+  #atlas form { float:none }
+  .feature .figure img { height:235px }
+  .footline { gap:.66em }
+  .footline span { margin-left:0 }
+}
+@media(max-width:660px) {
+  .brand [data-lesson],.controls button { padding:.4em .52em }
+  [data-tabs] > .segmented button { flex:1 0 40%; font-size:.8em }
+  [data-recall] table,[data-recall] tbody,[data-recall] tr,[data-recall] tbody th,[data-recall] td { display:block; width:100% }
+  [data-recall] thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  [data-recall] tr { margin-bottom:.85em }
+  [data-recall] tbody th { background:var(--green-light) }
+  [data-recall] .covered { min-height:2.8em }
+  [data-recall] .covered:before { content:attr(data-label); position:absolute; top:.8em; left:.8em; font-size:.78em; color:var(--muted) }
+  [data-reveal] { padding-left:5em }
+  .table-tools h2 { font-size:.8em }
+  .figure figcaption { flex-direction:column; align-items:start }
+  .evidence-grid .figure > button img,.feature .cols2 .figure img { height:112px }
+  .evidence-grid .figure figcaption button { width:auto }
+  .cols2 { grid-template-columns:1fr }
+}
+@media(max-width:380px) {
+  .top { padding-inline:6px }
+  .brand [data-lesson],.controls button { padding:.4em .25em }
+}
+@media(min-width:821px) {
+}
+@media(min-width:821px) and (max-aspect-ratio:3/2) {
+  .figure figcaption button { padding:.34em }
+}
+
+.lesson-summary .objective { display:flex; align-items:baseline; gap:.85em; color:var(--muted); font-size:.81em; margin:0 0 .92em }
+.lesson-summary .objective b { color:var(--green); white-space:nowrap }
+.lesson-summary .objective span { margin-left:auto; white-space:nowrap; font-size:.88em }
+.lesson-summary h2 { font-size:1em; color:var(--green); border-bottom:2px solid #78916e; padding-bottom:.38em }
+.lesson-summary ul { margin:.52em 0 0; padding-left:1.24em; font-size:.84em; line-height:1.48 }
+.lesson-summary li + li { margin-top:.32em }
+.lesson-summary li::marker { color:var(--rust) }
+.lesson-summary .reflection { margin-top:.8em }
+.lesson-summary .write-label { font-size:.86em; margin-bottom:.38em }
+.lesson-summary textarea { min-height:3em; display:block; font-size:.81em; padding:.32em .6em }
+.lesson-summary .answer { margin-top:.3em }
+.lesson-summary .answer > div { margin-top:.15em; padding:.36em .64em }
+@media(min-width:821px) and (max-height:820px) {
+  .slide[id^="recap-"] { padding-block:16px }
+  .slide[id^="recap-"] .slide-heading { margin-bottom:12px }
+  .lesson-summary ul { font-size:.81em; line-height:1.43 }
+  .lesson-summary .reflection { margin-top:.6em }
+  .lesson-summary .answer { font-size:.79em }
+}
+@media(max-width:1080px) and (min-width:821px) {
+  .bottom { gap:6px; padding-inline:1.6vw; font-size:clamp(12px,1.42vw,15px); white-space:nowrap }
+  .bottom .sections { gap:2px }
+  .sections button { padding:.38em .42em }
+}
+@media(max-width:820px) {
+  .lesson-summary .split { grid-template-columns:1fr }
+  .lesson-summary .objective { display:block }
+  .lesson-summary .objective span { display:block }
+}
+
+.slide-heading h1 {font-size:clamp(30px,3.1vw,52px)}
+.slide {font-size:clamp(18px,1.6vw,27px)}
+.slide-heading {margin-bottom:.62em}
+.question {margin-top:.8em}
+.text-link {font-size:.82em}
+.figure img {background:#f0eadc}
+#market .figure img {height:clamp(130px,22vh,235px)}
+#market .sequence .figure img {height:auto;max-height:26vh}
+#market .sequence-options {margin-bottom:.6em}
+#sequence-result {display:grid;grid-template-columns:1fr 1fr;gap:.52em 2em}
+#market .feature:not(.sequence) .figure img {height:30vh}
+[data-evidence] blockquote {font-size:1em}
+#contract .figure img {height:30vh}
+#shares .shares table {font-variant-numeric:tabular-nums}
+.shares thead th:nth-child(2) {background:var(--green);width:auto}
+.shares thead th:nth-child(3) {background:var(--rust);width:25%}
+#shares .shares td,#shares .shares th {padding-block:.43em}
+#shares .shares td.covered {padding:0}
+[data-reveal] {font-size:.97em}
+#review .table-tools {margin-bottom:.25em}
+#review td,#review th {padding-block:.46em}
+#review td.covered {padding:0}
+#world [data-panel="2"] img {height:32vh}
+#trade .quote,#finance .quote {font-size:.96em}
+.map-widget .segmented button {font-size:.8em}
+#atlas .map-legend {font-size:.66em}
+@media(min-width:821px) and (max-height:820px) {
+ .slide {padding-block:16px}
+ .slide-heading {margin-bottom:.5em}
+ #silk .footline {margin-top:.42em;padding-top:.35em}
+ #silk .answer {margin-top:.42em}
+ .source {margin-top:.55em;padding-top:.45em}
+ [data-tabs] > .segmented {margin-bottom:.6em}
+ .feature {font-size:.89em}
+ .lesson-summary .reflection {margin-top:.65em}
+}
+@media(max-width:820px) {
+ .slide-heading h1 {font-size:clamp(25px,5.8vw,32px);line-height:1.28}
+ .slide {font-size:19px}
+ .map-layout {grid-template-columns:1fr}
+ #market .sequence .figure img {width:100%;max-height:unset}
+ .quote {padding:.8em}
+ #atlas .segmented button {font-size:14px}
+ .feature .figure img,#world [data-panel="2"] .figure img {height:auto;max-height:260px}
+ .feature .figure figcaption {font-size:.85em}
+ .map-widget .segmented button {flex:auto}
+ .bottom {white-space:nowrap;padding-inline:10px}
+}
+@media(max-width:660px) {
+ [data-recall] td:not(.covered):before {content:attr(data-label) "　";font-weight:600;color:var(--green)}
+ [data-recall] .covered:before {max-width:42%;top:50%;transform:translateY(-50%)}
+ [data-recall] [data-reveal] {padding-left:40%;font-size:.94em}
+ [data-recall] .covered {min-height:3.2em}
+ #sequence-result {grid-template-columns:1fr}
+ .feature .figure figcaption {flex-direction:row}
+ .feature .figure figcaption button {width:auto}
+ .feature .evidence-grid .figure {display:block}
+ .feature .evidence-grid .figure > button {width:100%}
+ .feature .evidence-grid .figure > button img {height:160px}
+}
+</style></head>
+<body>
+<header class="top"><div class="brand"><strong>第三单元　商业贸易与日常生活</strong>
+  <nav aria-label="选择课次"><button data-lesson="7" aria-pressed="true">第7课</button><button data-lesson="8" aria-pressed="false">第8课</button><button data-lesson="9" aria-pressed="false">第9课</button></nav>
+</div><div class="controls"><button id="goals">单元课标</button><button id="fullscreen">全屏</button></div></header>
+<main id="stage"><section class="slide" id="market" data-chapter="7" aria-labelledby="market-title">
+<header class="slide-heading"><h1 id="market-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">北宋市景与交换起源</button><button data-tab="1" aria-pressed="false">中国商业的演变</button></div><div data-panel="0"><div class="split feature sequence"><div><figure class="figure"><button data-image="36_0" aria-label="放大张择端《清明上河图》（局部）"><img data-asset="36_0" alt="张择端《清明上河图》（局部）"></button><figcaption><div>{{text:caption-1}}<small>北宋东京 · 教材第36页</small></div><button data-image="36_0" data-obs>观察点</button></figcaption></figure><p class="callout">{{text:paragraph-1}}</p></div><div><p class="">{{text:paragraph-2}}</p><h2>{{text:heading-1}}</h2><div class="sequence-options"><button data-step="2">交换所需物品</button><button data-step="0">生产出现分工</button><button data-step="3">商业贸易逐渐发展</button><button data-step="1">各有剩余和需求</button></div><ol id="sequence-result"></ol><div class="sequence-controls"><button class="primary" data-sequence="check">检查排序</button><button data-sequence="reset">重新排序</button></div><p id="sequence-feedback" aria-live="polite" class="feedback"></p></div></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><figure class="figure"><button data-image="37_0" aria-label="放大山西平遥协同庆票号"><img data-asset="37_0" alt="山西平遥协同庆票号"></button><figcaption><div>{{text:caption-2}}<small>晋商 · 教材第37页</small></div><button data-image="37_0" data-obs>观察点</button></figcaption></figure><button class="text-link" data-atlas-index="0">定位东京、平遥、歙县与广州</button></div><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-3}}</p><p class="">{{text:paragraph-4}}</p><p class="">{{text:paragraph-5}}</p><button class="text-link" data-image="37_1">安徽歙县棠樾乐善好施坊</button></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="silk" data-chapter="7" aria-labelledby="silk-title" hidden>
+<header class="slide-heading"><h1 id="silk-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="map-widget" data-map="silk"><div class="segmented" role="group" aria-label="切换地图专题"><button data-layer="0" aria-pressed="true">陆上丝路</button><button data-layer="1" aria-pressed="false">海上丝路</button><button data-layer="2" aria-pressed="false">古代商贸中心</button></div><p class="map-time" data-time></p><div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend"></p></div><aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div><div class="footline"><button class="text-link" data-image="38_1">“南海1号”沉船上的瓷碗</button><button class="text-link" data-image="38_0">贝利尼《群神宴》及局部</button><button class="text-link" data-atlas-index="0">中国商贸地点</button><span>教材第36—38页</span></div><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details>
+</section>
+<section class="slide" id="money" data-chapter="7" aria-labelledby="money-title" hidden>
+<header class="slide-heading"><h1 id="money-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">交易难题</button><button data-tab="1" aria-pressed="false">从贝币到票据</button></div><div data-panel="0"><div data-recall><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div><table><thead><tr><th scope="col">交易中的难题</th><th scope="col">工具或制度</th><th scope="col">怎样解决</th></tr></thead><tbody><tr><th scope="row">{{text:table-cell-1}}</th><td class="covered" data-label="工具或制度"><button data-reveal title="揭示或遮住工具或制度" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-1}}</span></button></td><td data-label="怎样解决">{{text:table-cell-2}}</td></tr>
+<tr><th scope="row">{{text:table-cell-3}}</th><td class="covered" data-label="工具或制度"><button data-reveal title="揭示或遮住工具或制度" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-2}}</span></button></td><td data-label="怎样解决">{{text:table-cell-4}}</td></tr>
+<tr><th scope="row">{{text:table-cell-5}}</th><td class="covered" data-label="工具或制度"><button data-reveal title="揭示或遮住工具或制度" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-3}}</span></button></td><td data-label="怎样解决">{{text:table-cell-6}}</td></tr>
+<tr><th scope="row">{{text:table-cell-7}}</th><td class="covered" data-label="工具或制度"><button data-reveal title="揭示或遮住工具或制度" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-4}}</span></button></td><td data-label="怎样解决">{{text:table-cell-8}}</td></tr>
+</tbody></table></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><figure class="figure"><button data-image="39_0" aria-label="放大北魏墓葬出土的拜占庭金币"><img data-asset="39_0" alt="北魏墓葬出土的拜占庭金币"></button><figcaption><div>{{text:caption-1}}<small>491—518年间铸造 · 教材第39页</small></div><button data-image="39_0" data-obs>观察点</button></figcaption></figure><button class="text-link" data-image="40_0">承裕甡记钱庄的庄票</button></div><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-1}}</p><p class="">{{text:paragraph-2}}</p><section class="question" data-question><h2>{{text:heading-3}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="false" data-explanation="交子是宋代纸币。">交子</button><button data-choice="1" aria-pressed="false" data-correct="true" data-explanation="飞钱提供异地汇兑的便利。">飞钱</button><button data-choice="2" aria-pressed="false" data-correct="false" data-explanation="庄票出现在清代。">庄票</button></div><p class="feedback" aria-live="polite"></p></section></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="contract" data-chapter="7" aria-labelledby="contract-title" hidden>
+<header class="slide-heading"><h1 id="contract-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="split feature"><div><article class="quote" data-evidence><h2>{{text:heading-1}}</h2><blockquote>{{text:excerpt-1}}<span data-mark="1">{{text:excerpt-2}}</span>{{text:excerpt-3}}<span data-mark="3">{{text:excerpt-4}}</span>{{text:excerpt-5}}<span data-mark="5">{{text:excerpt-6}}</span>{{text:excerpt-7}}</blockquote><p class="note">{{text:paragraph-1}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="两块布料各折三沙图，一张床折四沙图。三者合计十沙图。">价格</button><button data-clue="3" aria-pressed="false" data-result="有第三方见证交易，日后更容易查证。">证人</button><button data-clue="5" aria-pressed="false" data-result="官署确认并留存文书，使财产权属有据可查。">登记</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div><div><figure class="figure"><button data-image="40_3" aria-label="放大石染典买马契"><img data-asset="40_3" alt="石染典买马契"></button><figcaption><div>{{text:caption-1}}<small>唐代吐鲁番文书 · 教材第40页</small></div><button data-image="40_3" data-obs>观察点</button></figcaption></figure><p class="">{{text:paragraph-2}}</p><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-2}}</div></details></div></div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="recap-7" data-chapter="7" aria-labelledby="recap-7-title" hidden>
+<header class="slide-heading"><h1 id="recap-7-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="lesson-summary"><p class="objective"><b>课标 2.3</b>{{text:paragraph-1}}<span>教材第36—41页</span></p><div class="split"><div><section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section></div><div><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li></ul></section></div></div><div class="reflection"><label class="write-label" for="summary-response-7">{{text:prompt-1}}</label><textarea id="summary-response-7" data-write rows="2"></textarea><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-1}}</div></details></div></div>
+</section>
+<section class="slide" id="world" data-chapter="8" aria-labelledby="world-title" hidden>
+<header class="slide-heading"><h1 id="world-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">初步形成</button><button data-tab="1" aria-pressed="false">进一步扩大</button><button data-tab="2" aria-pressed="false">最终形成</button></div><div data-panel="0"><div class="split feature"><div><figure class="figure"><button data-image="42_0" aria-label="放大繁忙的阿姆斯特丹港口"><img data-asset="42_0" alt="繁忙的阿姆斯特丹港口"></button><figcaption><div>{{text:caption-1}}<small>17世纪 · 教材第42页</small></div><button data-image="42_0" data-obs>观察点</button></figcaption></figure></div><div><h2>{{text:heading-1}}</h2><p class="">{{text:paragraph-1}}</p><p class="">{{text:paragraph-2}}</p><p class="callout">{{text:paragraph-3}}</p></div></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><article class="quote" data-evidence><h2>{{text:heading-2}}</h2><blockquote>{{text:excerpt-1}}<span data-mark="1">{{text:excerpt-2}}</span>{{text:excerpt-3}}<span data-mark="3">{{text:excerpt-4}}</span>{{text:excerpt-5}}</blockquote><p class="note">{{text:paragraph-4}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="大机器生产使产量大增，厂商需要到更远的地方寻找买主。">销售市场</button><button data-clue="3" aria-pressed="false" data-result="工厂对原料的需求增长，远方的产地被纳入供应体系。">原料产地</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article></div><div><h2>{{text:heading-3}}</h2><p class="">{{text:paragraph-5}}</p><p class="">{{text:paragraph-6}}</p><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div></div></div>
+<div data-panel="2" hidden><div class="split feature"><div><figure class="figure"><button data-image="43_0" aria-label="放大1914年主要资本主义国家资本输出示意图"><img data-asset="43_0" alt="1914年主要资本主义国家资本输出示意图"></button><figcaption><div>{{text:caption-2}}<small>历史地图 · 教材第43页</small></div><button data-image="43_0" data-obs>观察点</button></figcaption></figure></div><div><h2>{{text:heading-4}}</h2><p class="">{{text:paragraph-7}}</p><p class="">{{text:paragraph-8}}</p><section class="question" data-question><h2>{{text:heading-5}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="false" data-explanation="看图例，数值指投向当地的资金。">美国对外投资额</button><button data-choice="1" aria-pressed="false" data-correct="true" data-explanation="1914年美国吸收的外国投资总额为45.3亿美元。">美国吸收的外国投资总额</button></div><p class="feedback" aria-live="polite"></p></section></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="ports" data-chapter="8" aria-labelledby="ports-title" hidden>
+<header class="slide-heading"><h1 id="ports-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="map-widget" data-map="ports"><div class="segmented" role="group" aria-label="切换地图专题"><button data-layer="0" aria-pressed="true">欧洲重心西移</button><button data-layer="1" aria-pressed="false">亚洲航线</button><button data-layer="2" aria-pressed="false">跨太平洋贸易</button><button data-layer="3" aria-pressed="false">三角贸易</button></div><p class="map-time" data-time></p><div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend"></p></div><aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="business" data-chapter="8" aria-labelledby="business-title" hidden>
+<header class="slide-heading"><h1 id="business-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">交易所与银行</button><button data-tab="1" aria-pressed="false">特许贸易公司</button><button data-tab="2" aria-pressed="false">近代中国</button></div><div data-panel="0"><div class="split feature"><div><figure class="figure"><button data-image="44_0" aria-label="放大伦敦证券交易所"><img data-asset="44_0" alt="伦敦证券交易所"></button><figcaption><div>{{text:caption-1}}<small>近代商业 · 教材第44页</small></div><button data-image="44_0" data-obs>观察点</button></figcaption></figure></div><div><h2>{{text:heading-1}}</h2><p class="">{{text:paragraph-1}}</p><p class="">{{text:paragraph-2}}</p><p class="">{{text:paragraph-3}}</p><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><article class="quote" data-evidence><h2>{{text:heading-2}}</h2><blockquote>{{text:excerpt-1}}<span data-mark="1">{{text:excerpt-2}}</span>{{text:excerpt-3}}<span data-mark="3">{{text:excerpt-4}}</span>{{text:excerpt-5}}</blockquote><p class="note">{{text:paragraph-4}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="政府给予独占权，排斥其他经营者的竞争。">贸易特权</button><button data-clue="3" aria-pressed="false" data-result="公司还掌握某些政治权力，成为殖民扩张的工具。">政治特权</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article></div><div><h2>{{text:heading-3}}</h2><p class="">{{text:paragraph-5}}</p><p class="">{{text:paragraph-6}}</p><section class="question" data-question><h2>{{text:heading-4}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="false" data-explanation="募集股份反映的是筹资方式。">向商人募集股份</button><button data-choice="1" aria-pressed="false" data-correct="true" data-explanation="任命官员体现了对殖民地的统治权。">在殖民地任命官员</button></div><p class="feedback" aria-live="polite"></p></section></div></div></div>
+<div data-panel="2" hidden><div class="split feature"><div><div class="evidence-grid cols2"><figure class="figure"><button data-image="45_0" aria-label="放大中国通商银行大楼"><img data-asset="45_0" alt="中国通商银行大楼"></button><figcaption><div>{{text:caption-2}}<small>中国人自办的第一家银行 · 教材第45页</small></div><button data-image="45_0" data-obs>观察点</button></figcaption></figure><figure class="figure"><button data-image="45_1" aria-label="放大上海先施百货公司"><img data-asset="45_1" alt="上海先施百货公司"></button><figcaption><div>{{text:caption-3}}<small>近代零售业 · 教材第45页</small></div><button data-image="45_1" data-obs>观察点</button></figcaption></figure></div><button class="text-link" data-atlas-index="1">定位香港与上海</button></div><div><h2>{{text:heading-5}}</h2><p class="">{{text:paragraph-7}}</p><p class="">{{text:paragraph-8}}</p><p class="">{{text:paragraph-9}}</p></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="shares" data-chapter="8" aria-labelledby="shares-title" hidden>
+<header class="slide-heading"><h1 id="shares-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">世界贸易占比</button><button data-tab="1" aria-pressed="false">商品与贸易格局</button></div><div data-panel="0"><div data-recall class="shares"><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div><table><thead><tr><th scope="col">国家</th><th scope="col">1870年占比</th><th scope="col">1913年占比</th></tr></thead><tbody><tr><th scope="row">{{text:table-cell-1}}</th><td data-label="1870年占比">{{text:table-cell-2}}</td><td class="covered" data-label="1913年占比"><button data-reveal title="揭示或遮住1913年占比" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-1}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-3}}</th><td data-label="1870年占比">{{text:table-cell-4}}</td><td class="covered" data-label="1913年占比"><button data-reveal title="揭示或遮住1913年占比" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-2}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-5}}</th><td data-label="1870年占比">{{text:table-cell-6}}</td><td class="covered" data-label="1913年占比"><button data-reveal title="揭示或遮住1913年占比" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-3}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-7}}</th><td data-label="1870年占比">{{text:table-cell-8}}</td><td class="covered" data-label="1913年占比"><button data-reveal title="揭示或遮住1913年占比" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-4}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-9}}</th><td data-label="1870年占比">{{text:table-cell-10}}</td><td class="covered" data-label="1913年占比"><button data-reveal title="揭示或遮住1913年占比" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-5}}</span></button></td></tr>
+</tbody></table></div><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div>
+<div data-panel="1" hidden><div class="split feature"><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-1}}</p><h2>{{text:heading-3}}</h2><p class="">{{text:paragraph-2}}</p></div><div><h2>{{text:heading-4}}</h2><p class="">{{text:paragraph-3}}</p><p class="">{{text:paragraph-4}}</p><p class="callout">{{text:paragraph-5}}</p></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="recap-8" data-chapter="8" aria-labelledby="recap-8-title" hidden>
+<header class="slide-heading"><h1 id="recap-8-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="lesson-summary"><p class="objective"><b>课标 2.3</b>{{text:paragraph-1}}<span>教材第42—47页</span></p><div class="split"><div><section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li></ul></section></div><div><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-4}}</li><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li></ul></section></div></div><div class="reflection"><label class="write-label" for="summary-response-8">{{text:prompt-1}}</label><textarea id="summary-response-8" data-write rows="2"></textarea><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-1}}</div></details></div></div>
+</section>
+<section class="slide" id="economy" data-chapter="9" aria-labelledby="economy-title" hidden>
+<header class="slide-heading"><h1 id="economy-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">世界经济的不同道路</button><button data-tab="1" aria-pressed="false">中国经济数据</button><button data-tab="2" aria-pressed="false">中国对外开放</button></div><div data-panel="0"><div class="split feature"><div><h2>{{text:heading-1}}</h2><p class="">{{text:paragraph-1}}</p><p class="">{{text:paragraph-2}}</p></div><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-3}}</p><p class="">{{text:paragraph-4}}</p></div></div><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div>
+<div data-panel="1" hidden><div data-recall class="shares"><div class="table-tools"><h2>{{text:heading-3}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div><table><thead><tr><th scope="col">指标</th><th scope="col">1978年</th><th scope="col">2018年</th></tr></thead><tbody><tr><th scope="row">{{text:table-cell-1}}</th><td data-label="1978年">{{text:table-cell-2}}</td><td class="covered" data-label="2018年"><button data-reveal title="揭示或遮住2018年" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-1}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-3}}</th><td data-label="1978年">{{text:table-cell-4}}</td><td class="covered" data-label="2018年"><button data-reveal title="揭示或遮住2018年" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-2}}</span></button></td></tr>
+<tr><th scope="row">{{text:table-cell-5}}</th><td data-label="1978年">{{text:table-cell-6}}</td><td class="covered" data-label="2018年"><button data-reveal title="揭示或遮住2018年" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-3}}</span></button></td></tr>
+</tbody></table></div><p class="callout">{{text:paragraph-5}}</p><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-2}}</div></details></div>
+<div data-panel="2" hidden><div class="split feature"><div><div class="evidence-grid cols2"><figure class="figure"><button data-image="49_0" aria-label="放大广交会展馆"><img data-asset="49_0" alt="广交会展馆"></button><figcaption><div>{{text:caption-1}}<small>1957年创办 · 教材第49页</small></div><button data-image="49_0" data-obs>观察点</button></figcaption></figure><figure class="figure"><button data-image="50_0" aria-label="放大首届中国国际进口博览会现场"><img data-asset="50_0" alt="首届中国国际进口博览会现场"></button><figcaption><div>{{text:caption-2}}<small>2018年上海 · 教材第50页</small></div><button data-image="50_0" data-obs>观察点</button></figcaption></figure></div><button class="text-link" data-atlas-index="1">在地图上定位两个展会</button></div><div><h2>{{text:heading-4}}</h2><p class="">{{text:paragraph-6}}</p><p class="">{{text:paragraph-7}}</p><details class="answer"><summary>{{text:prompt-3}}</summary><div>{{text:answer-3}}</div></details></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="trade" data-chapter="9" aria-labelledby="trade-title" hidden>
+<header class="slide-heading"><h1 id="trade-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">战后贸易规则</button><button data-tab="1" aria-pressed="false">服务贸易与通信</button><button data-tab="2" aria-pressed="false">电子商务与凭证</button></div><div data-panel="0"><div class="split feature"><div><article class="quote" data-evidence><h2>{{text:heading-1}}</h2><blockquote>{{text:excerpt-1}}<span data-mark="1">{{text:excerpt-2}}</span>{{text:excerpt-3}}<span data-mark="3">{{text:excerpt-4}}</span>{{text:excerpt-5}}</blockquote><p class="note">{{text:paragraph-1}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="把生活水平和就业放在目标之中，说明贸易规则和日常生活密切相关。">目标</button><button data-clue="3" aria-pressed="false" data-result="通过协商降低贸易壁垒，促进商品流通。">手段</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article></div><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-2}}</p><p class="">{{text:paragraph-3}}</p><button class="text-link" data-image="51_0">日内瓦的世界贸易组织总部</button>　<button class="text-link" data-atlas-index="2">定位日内瓦</button></div></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><figure class="figure"><button data-image="51_0" aria-label="放大日内瓦的世界贸易组织总部"><img data-asset="51_0" alt="日内瓦的世界贸易组织总部"></button><figcaption><div>{{text:caption-1}}<small>国际贸易 · 教材第51页</small></div><button data-image="51_0" data-obs>观察点</button></figcaption></figure></div><div><h2>{{text:heading-3}}</h2><p class="">{{text:paragraph-4}}</p><p class="">{{text:paragraph-5}}</p><section class="question" data-question><h2>{{text:heading-4}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="true" data-explanation="服务市场开放使通信成本下降。">电信服务市场开放</button><button data-choice="1" aria-pressed="false" data-correct="false" data-explanation="国际通话属于服务贸易。">货物关税单独下降</button></div><p class="feedback" aria-live="polite"></p></section></div></div></div>
+<div data-panel="2" hidden><div class="split feature"><div><figure class="figure"><button data-image="48_0" aria-label="放大中国政府采购网主页"><img data-asset="48_0" alt="中国政府采购网主页"></button><figcaption><div>{{text:caption-2}}<small>电子商务 · 教材第48页</small></div><button data-image="48_0" data-obs>观察点</button></figcaption></figure><p class="callout">{{text:paragraph-6}}</p></div><div><article class="quote" data-evidence><h2>{{text:heading-5}}</h2><blockquote>{{text:excerpt-6}}<span data-mark="1">{{text:excerpt-7}}</span>{{text:excerpt-8}}<span data-mark="3">{{text:excerpt-9}}</span>{{text:excerpt-10}}</blockquote><p class="note">{{text:paragraph-7}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="在线交易也需要凭证，便于核实交易、处理售后问题。">购货凭证</button><button data-clue="3" aria-pressed="false" data-result="消费者可以用电子发票作为购物的证明。">凭证效力</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="finance" data-chapter="9" aria-labelledby="finance-title" hidden>
+<header class="slide-heading"><h1 id="finance-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">战后国际金融机构</button><button data-tab="1" aria-pressed="false">中国与亚投行</button></div><div data-panel="0"><p class="lede">{{text:paragraph-1}}</p><div data-recall><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div><table><thead><tr><th scope="col">资金需求</th><th scope="col">对应机构</th><th scope="col">主要业务</th></tr></thead><tbody><tr><th scope="row">{{text:table-cell-1}}</th><td class="covered" data-label="对应机构"><button data-reveal title="揭示或遮住对应机构" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-1}}</span></button></td><td data-label="主要业务">{{text:table-cell-2}}</td></tr>
+<tr><th scope="row">{{text:table-cell-3}}</th><td class="covered" data-label="对应机构"><button data-reveal title="揭示或遮住对应机构" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-2}}</span></button></td><td data-label="主要业务">{{text:table-cell-4}}</td></tr>
+</tbody></table></div><section class="question" data-question><h2>{{text:heading-2}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="false" data-explanation="这是一个长期建设项目。">国际货币基金组织</button><button data-choice="1" aria-pressed="false" data-correct="true" data-explanation="发展农业基础设施需要中长期资金。">世界银行</button></div><p class="feedback" aria-live="polite"></p></section></div>
+<div data-panel="1" hidden><div class="split feature"><div><article class="quote" data-evidence><h2>{{text:heading-3}}</h2><blockquote>{{text:excerpt-1}}<span data-mark="1">{{text:excerpt-2}}</span>{{text:excerpt-3}}<span data-mark="3">{{text:excerpt-4}}</span>{{text:excerpt-5}}<span data-mark="5">{{text:excerpt-6}}</span>{{text:excerpt-7}}</blockquote><p class="note">{{text:paragraph-2}}</p><div class="segmented"><button data-clue="1" aria-pressed="false" data-result="道路等基础设施能推动区域互联互通。">发展需求</button><button data-clue="3" aria-pressed="false" data-result="从亚洲域内、域外动员资金，为长期建设提供支持。">资金来源</button><button data-clue="5" aria-pressed="false" data-result="与已有机构分工合作，共同为亚洲发展融资。">机构关系</button></div><p class="callout" data-explanation-text>点击关键词，找出原文中的依据。</p></article></div><div><h2>{{text:heading-4}}</h2><p class="">{{text:paragraph-3}}</p><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="payment" data-chapter="9" aria-labelledby="payment-title" hidden>
+<header class="slide-heading"><h1 id="payment-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-tabs><div class="segmented" role="group" aria-label="切换主题"><button data-tab="0" aria-pressed="true">支付方式的变化</button><button data-tab="1" aria-pressed="false">金融危机的影响</button></div><div data-panel="0"><div class="split feature"><div><figure class="figure"><button data-image="53_1" aria-label="放大中国大陆第一台自动取款机"><img data-asset="53_1" alt="中国大陆第一台自动取款机"></button><figcaption><div>{{text:caption-1}}<small>1987年珠海 · 教材第53页</small></div><button data-image="53_1" data-obs>观察点</button></figcaption></figure><button class="text-link" data-atlas-index="4">定位珠海</button></div><div><h2>{{text:heading-1}}</h2><p class="">{{text:paragraph-1}}</p><p class="">{{text:paragraph-2}}</p><details class="answer"><summary>{{text:prompt-1}}</summary><div>{{text:answer-1}}</div></details></div></div></div>
+<div data-panel="1" hidden><div class="split feature"><div><figure class="figure"><button data-image="53_0" aria-label="放大雷曼兄弟公司宣布破产后的抗议者"><img data-asset="53_0" alt="雷曼兄弟公司宣布破产后的抗议者"></button><figcaption><div>{{text:caption-2}}<small>2008年美国 · 教材第53页</small></div><button data-image="53_0" data-obs>观察点</button></figcaption></figure><button class="text-link" data-atlas-index="3">定位1997年亚洲金融危机</button>　<button class="text-link" data-atlas-index="2">定位2008年美国</button></div><div><h2>{{text:heading-2}}</h2><p class="">{{text:paragraph-3}}</p><p class="">{{text:paragraph-4}}</p><section class="question" data-question><h2>{{text:heading-3}}</h2><div class="choices"><button data-choice="0" aria-pressed="false" data-correct="true" data-explanation="资金紧张可能使企业缩减生产，家庭就业和收入受到影响。">企业融资困难，岗位减少</button><button data-choice="1" aria-pressed="false" data-correct="false" data-explanation="企业经营和劳动者就业也可能受到冲击。">只影响参与股市交易的人</button></div><p class="feedback" aria-live="polite"></p></section></div></div></div>
+</div>
+<p class="source">{{text:source-1}}</p></section>
+<section class="slide" id="recap-9" data-chapter="9" aria-labelledby="recap-9-title" hidden>
+<header class="slide-heading"><h1 id="recap-9-title" tabindex="-1">{{text:title}}</h1></header>
+<div class="lesson-summary"><p class="objective"><b>课标 2.3</b>{{text:paragraph-1}}<span>教材第48—54页</span></p><div class="split"><div><section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section></div><div><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li></ul></section></div></div><div class="reflection"><label class="write-label" for="summary-response-9">{{text:prompt-1}}</label><textarea id="summary-response-9" data-write rows="2"></textarea><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-1}}</div></details></div></div>
+</section>
+<section class="slide" id="review" data-chapter="9" aria-labelledby="review-title" hidden>
+<header class="slide-heading"><h1 id="review-title" tabindex="-1">{{text:title}}</h1></header>
+<div data-recall><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div><table><thead><tr><th scope="col">要解决的问题</th><th scope="col">交易办法</th><th scope="col">历史情境</th></tr></thead><tbody><tr><th scope="row">{{text:table-cell-1}}</th><td class="covered" data-label="交易办法"><button data-reveal title="揭示或遮住交易办法" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-1}}</span></button></td><td data-label="历史情境">{{text:table-cell-2}}</td></tr>
+<tr><th scope="row">{{text:table-cell-3}}</th><td class="covered" data-label="交易办法"><button data-reveal title="揭示或遮住交易办法" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-2}}</span></button></td><td data-label="历史情境">{{text:table-cell-4}}</td></tr>
+<tr><th scope="row">{{text:table-cell-5}}</th><td class="covered" data-label="交易办法"><button data-reveal title="揭示或遮住交易办法" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-3}}</span></button></td><td data-label="历史情境">{{text:table-cell-6}}</td></tr>
+<tr><th scope="row">{{text:table-cell-7}}</th><td class="covered" data-label="交易办法"><button data-reveal title="揭示或遮住交易办法" aria-expanded="false"><span class="cover">？</span><span class="solution">{{text:solution-4}}</span></button></td><td data-label="历史情境">{{text:table-cell-8}}</td></tr>
+</tbody></table></div><div class="reflection"><label class="write-label" for="exit-response">{{text:prompt-1}}</label><textarea id="exit-response" data-write rows="2"></textarea><details class="answer"><summary>{{text:prompt-2}}</summary><div>{{text:answer-1}}</div></details></div>
+<p class="source">{{text:source-1}}</p></section></main>
+<footer class="bottom"><span id="position" aria-live="polite"></span>
+<nav class="sections" aria-label="课堂环节"><button data-section="market" data-chapter="7">商业起源</button><button data-section="silk" data-chapter="7">贸易通道</button><button data-section="money" data-chapter="7">交易工具</button><button data-section="contract" data-chapter="7">契约研读</button><button data-section="recap-7" data-chapter="7">小结</button><button data-section="world" data-chapter="8">世界市场</button><button data-section="ports" data-chapter="8">贸易地图</button><button data-section="business" data-chapter="8">商业经营</button><button data-section="shares" data-chapter="8">贸易格局</button><button data-section="recap-8" data-chapter="8">小结</button><button data-section="economy" data-chapter="9">经济发展</button><button data-section="trade" data-chapter="9">国际贸易</button><button data-section="finance" data-chapter="9">国际金融</button><button data-section="payment" data-chapter="9">便利与风险</button><button data-section="recap-9" data-chapter="9">小结</button><button data-section="review" data-chapter="9">单元回顾</button></nav>
+<nav aria-label="翻页"><button id="previous">← 上一页</button><button id="next">下一页 →</button></nav></footer>
+<dialog id="goals-dialog" aria-labelledby="goals-title"><form method="dialog"><button autofocus>关闭</button></form>
+<h2 id="goals-title">第三单元　商业贸易与日常生活</h2>
+<article class="quote"><h2>教材单元导语末段</h2><blockquote>通过本单元的学习，了解商业贸易的起源和古代商贸活动与贸易通道；知道货币、信贷、商业契约等在日常生活中的角色；了解世界市场的形成，认识其对商业贸易的意义；认识20世纪以来贸易、金融的变化及其对人类生活的影响。</blockquote><p class="note">教材第35页</p></article>
+<article class="quote"><h2>课程标准 · 专题 2.3</h2><blockquote>了解商业贸易的起源和古代的商贸活动与贸易通道；知道货币、信贷、商业契约等在日常生活中的作用；认识世界市场的形成对商业贸易的意义；认识20世纪以来贸易、金融的变化对人类生活的影响。</blockquote><p class="note">《普通高中历史课程标准（2017年版2025年修订）》第26页</p></article></dialog><dialog id="atlas" aria-label="商贸地点地图"><form method="dialog"><button autofocus>返回课件</button></form><div class="map-widget" data-map="atlas"><div class="segmented" role="group" aria-label="切换地图专题"><button data-layer="0" aria-pressed="true">中国古代商贸</button><button data-layer="1" aria-pressed="false">中国商业与开放</button><button data-layer="2" aria-pressed="false">贸易与金融</button><button data-layer="3" aria-pressed="false">亚洲金融危机</button><button data-layer="4" aria-pressed="false">珠江口</button></div><p class="map-time" data-time></p><div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend"></p></div><aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div></dialog><dialog id="image-dialog" aria-labelledby="image-caption"><form method="dialog"><button autofocus>关闭图片</button></form>
+ <figure><img id="enlarged" alt=""><figcaption id="image-caption"></figcaption></figure><details class="answer"><summary>观察与思考</summary><div id="image-prompt"></div></details></dialog>
+<script type="application/json" id="lesson">{{lesson-data}}</script>
+<script>const lesson = JSON.parse(document.getElementById('lesson').textContent);
+const stage = document.getElementById('stage');
+const goalsDialog = document.getElementById('goals-dialog');
+const slides = [...stage.querySelectorAll('.slide')];
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const positionText = document.getElementById('position');
+const dialog = document.getElementById('image-dialog');
+const fullscreen = document.getElementById('fullscreen');
+const svgNS = 'http://www.w3.org/2000/svg';
+const draftKey = 'history-elective2-unit3-v1';
+let slideIndex = 0;
+let imageTrigger;
+let sequence = [];
+let draft = {};
+
+try { draft = JSON.parse(localStorage.getItem(draftKey) || '{}') || {}; } catch {}
+function openSlide(id, focus = true) {
+  const index = slides.findIndex(slide => slide.id === id);
+  if (index < 0) return;
+  slides[index].querySelectorAll('[data-recall]').forEach(resetRecall);
+  slideIndex = index;
+  slides.forEach((slide, i) => { slide.hidden = i !== index; });
+  const chapter = slides[index].dataset.chapter;
+  const chapters = document.querySelectorAll('[data-lesson]');
+  setActive(chapters, document.querySelector('[data-lesson="' + chapter + '"]'));
+  const sections = document.querySelectorAll('[data-section]');
+  sections.forEach(button => { button.hidden = button.dataset.chapter !== chapter; });
+  setActive(sections, sections[index]);
+  const pages = slides.filter(slide => slide.dataset.chapter === chapter);
+  stage.scrollTop = 0;
+  positionText.textContent = `第 ${pages.indexOf(slides[index]) + 1} / ${pages.length} 页`;
+  const after = slides[index + 1]?.dataset.chapter;
+  const before = slides[index - 1]?.dataset.chapter;
+  next.textContent = after && after !== chapter ? '第' + after + '课 →' : '下一页 →';
+  previous.textContent = before && before !== chapter ? '← 第' + before + '课' : '← 上一页';
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  if (focus) slides[index].querySelector('h1').focus({preventScroll:true});
+}
+
+function move(offset) {
+  const target = slides[slideIndex + offset];
+  if (target) openSlide(target.id);
+}
+
+function setActive(buttons, active) {
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+}
+
+function svgElement(name, attributes = {}, content = '') {
+  const element = document.createElementNS(svgNS, name);
+  Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+  if (content) element.textContent = content;
+  return element;
+}
+
+function createMap(widget) {
+  const config = lesson.maps[widget.dataset.map];
+  const controls = [...widget.querySelectorAll('[data-layer]')];
+  const locations = widget.querySelector('[data-locations]');
+  const info = widget.querySelector('[data-map-info]');
+  let graphic;
+  let layerIndex;
+  let activeId;
+  let renderedWidth = 0;
+
+  function showLocation(id) {
+    activeId = id;
+    const [, , label, date, [description, source], , , , image] = lesson.places[id];
+    locations.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.place === id)));
+    graphic.querySelectorAll('.marker').forEach(marker => {
+      const selected = marker.dataset.place === id;
+      marker.classList.toggle('selected', selected);
+      marker.setAttribute('aria-pressed', String(selected));
+    });
+    const heading = document.createElement('h2');
+    heading.textContent = date ? label + ' · ' + date : label;
+    info.replaceChildren(heading);
+    if (Array.isArray(description)) {
+      for (const [name, text] of description) {
+        const line = document.createElement('p');
+        const tag = document.createElement('b');
+        tag.textContent = name + '　';
+        line.append(tag, text);
+        info.append(line);
+      }
+    } else {
+      const body = document.createElement('p');
+      body.textContent = description;
+      const credit = document.createElement('p');
+      credit.className = 'note';
+      credit.textContent = source;
+      info.append(body, credit);
+    }
+    const pictures = Array.isArray(image) ? image : image ? [image] : [];
+    for (const asset of pictures) {
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'subtle map-image';
+      link.dataset.image = asset;
+      const caption = lesson.figures[asset][0];
+      if (Array.isArray(description)) {
+        const thumb = document.createElement('img');
+        thumb.src = lesson.images[asset];
+        thumb.alt = caption;
+        link.setAttribute('aria-label','放大' + caption);
+        link.append(thumb);
+      } else link.textContent = '查看教材插图 · ' + caption;
+      info.append(link);
+    }
+  }
+
+  function draw(layer, width) {
+    const height = width < 500 ? 282 : 320;
+    const [west, south, east, north] = layer.extent || config.extent;
+    const cosine = Math.cos((south + north) * Math.PI / 360);
+    const scale = Math.min((width - 26) / ((east - west) * cosine), (height - 36) / (north - south));
+    const project = ([lon, lat]) => [
+      width / 2 + (lon - (east + west) / 2) * scale * cosine,
+      height / 2 - (lat - (north + south) / 2) * scale,
+    ];
+    const path = (points, close = false) => points.map((point, i) => (i ? 'L' : 'M') + project(point).map(n => n.toFixed(1)).join(',')).join('') + (close ? 'Z' : '');
+    graphic = svgElement('svg', {viewBox:`0 0 ${width} ${height}`, role:'group', 'aria-label':`课堂地图 · ${layer.label}`});
+    const arrow = 'arrow-' + widget.dataset.map;
+    const defs = svgElement('defs');
+    const marker = svgElement('marker', {id:arrow,markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'});
+    marker.append(svgElement('path',{d:'M0,0 L8,4 L0,8 Z',fill:'#a3472f'}));
+    defs.append(marker);
+    graphic.append(defs);
+    const graticule = (east - west) > 80 ? 30 : 5;
+    for (let lon = Math.ceil(west / graticule) * graticule; lon <= east; lon += graticule)
+      graphic.append(svgElement('path', {d:path([[lon,south],[lon,north]]),class:'gridline'}));
+    for (let lat = Math.ceil(south / graticule) * graticule; lat <= north; lat += graticule)
+      graphic.append(svgElement('path', {d:path([[west,lat],[east,lat]]),class:'gridline'}));
+    const land = lesson.land.map(ring => path(ring,true)).join('');
+    graphic.append(svgElement('path', {d:land,class:'land','fill-rule':'evenodd'}));
+    if (east > 180) {
+      const shift = 360 * scale * cosine;
+      graphic.append(svgElement('path', {d:land,transform:'translate(' + shift + ' 0)',class:'land','fill-rule':'evenodd'}));
+    }
+    for (const id of layer.rivers || [])
+      graphic.append(svgElement('path', {d:lesson.rivers[id].map(line => path(line)).join(''),class:'river'}));
+    const routes = layer.routes || (layer.route ? [layer.route] : []);
+    for (const route of routes) {
+      graphic.append(svgElement('path',{d:path(route),class:'route','marker-end':`url(#${arrow})`}));
+    }
+
+    const showLabels = [];
+    layer.ids.forEach(id => {
+      const [lon,lat,label,, , dx,dy, anchor = 'middle'] = lesson.places[id];
+      const [x,y] = project([lon,lat]);
+      const point = svgElement('g',{class:'marker',tabindex:0,role:'button','aria-label':label});
+      point.dataset.place = id;
+      point.append(svgElement('circle',{cx:x,cy:y,r:12,class:'marker-hit'}));
+      point.append(svgElement('circle',{cx:x,cy:y,r:6,class:'marker-dot'}));
+      graphic.append(point);
+      const compact = width < 525;
+      const text = compact ? String(layer.ids.indexOf(id) + 1) : label;
+      const name = svgElement('text',{x:compact ? x : x+dx,y:compact ? y+(dy<0?-12:20) : y+dy,'text-anchor':compact?'middle':anchor,class:'map-label','aria-hidden':'true'},text);
+      showLabels.push(name);
+    });
+    graphic.append(...showLabels);
+    graphic.addEventListener('click', event => {
+      const pin = event.target.closest('.marker');
+      if (pin) showLocation(pin.dataset.place);
+    });
+    graphic.addEventListener('keydown', event => {
+      if (event.target.matches('.marker') && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        showLocation(event.target.dataset.place);
+      }
+    });
+    widget.querySelector('[data-canvas]').replaceChildren(graphic);
+  }
+
+  function refreshMap(force = false) {
+    const layer = config.layers[layerIndex];
+    const width = widget.querySelector('.map-panel').clientWidth;
+    if (!width || (!force && width === renderedWidth)) return;
+    renderedWidth = width;
+    draw(layer, Math.max(300, Math.min(width, 1000)));
+    locations.querySelectorAll('button').forEach((button, i) => {
+      button.textContent = (width < 525 ? (i+1) + ' · ' : '') + lesson.places[button.dataset.place][2];
+    });
+    showLocation(activeId);
+  }
+
+  function showLayer(index) {
+    const layer = config.layers[index];
+    layerIndex = index;
+    activeId = layer.ids[0];
+    setActive(controls, controls[index]);
+    widget.querySelector('[data-time]').textContent = layer.time;
+    widget.querySelector('.map-legend').textContent = (layer.legend || config.legend) + ' · Natural Earth 底图';
+    locations.replaceChildren(...layer.ids.map(placeId => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = lesson.places[placeId][2];
+      button.dataset.place = placeId;
+      button.addEventListener('click', () => showLocation(placeId));
+      return button;
+    }));
+    refreshMap(true);
+  }
+
+  controls.forEach(button => button.addEventListener('click', () => showLayer(Number(button.dataset.layer))));
+  const observer = new ResizeObserver(() => refreshMap());
+  observer.observe(widget.querySelector('.map-panel'));
+  showLayer(0);
+  return showLayer;
+}
+
+stage.querySelectorAll('[data-map]').forEach(createMap);
+
+function showFigure(button) {
+  const id = button.dataset.image;
+  const [label, kind, prompt] = lesson.figures[id];
+  const page = id.split('_')[0];
+  imageTrigger = button;
+  const shown = document.getElementById('enlarged');
+  shown.src = lesson.images[id];
+  shown.alt = label;
+  dialog.querySelector('details').open = button.hasAttribute('data-obs');
+  document.getElementById('image-prompt').textContent = prompt;
+
+  document.getElementById('image-caption').textContent = `${label} · ${kind}` + (page ? ` · 教材第${page}页` : '');
+  dialog.showModal();
+}
+
+function updateSequence(message = '', state = '') {
+  document.querySelectorAll('[data-step]').forEach(button => {
+    button.disabled = sequence.includes(Number(button.dataset.step));
+  });
+  const result = document.getElementById('sequence-result');
+  document.querySelector('.sequence-options').hidden = sequence.length === lesson.relations.length;
+  result.replaceChildren(...sequence.map((step, index) => {
+    const element = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.removeStep = index;
+    button.textContent = lesson.relations[step][0];
+    button.setAttribute('aria-label', '移出排序：' + button.textContent);
+    element.append(button);
+    return element;
+  }));
+  const feedback = document.getElementById('sequence-feedback');
+  feedback.className = 'feedback ' + state;
+  feedback.textContent = message;
+  return result;
+}
+
+function checkSequence() {
+  if (sequence.length !== lesson.relations.length) {
+    updateSequence('请先排完所有环节。', 'retry');
+    return;
+  }
+  const firstMismatch = sequence.findIndex((step, index) => step !== index);
+  if (firstMismatch !== -1) {
+    updateSequence(`从第 ${firstMismatch + 1} 项再想一想。点击已排卡片可将它移回候选区。`, 'retry');
+    return;
+  }
+  const result = updateSequence('顺序正确。分工使产品各有不同，交换把不同的生产者联系起来。', 'correct');
+  [...result.children].forEach((item, i) => {
+    const description = document.createElement('p');
+    description.textContent = lesson.relations[i][1];
+    item.append(description);
+  });
+}
+
+const atlas = document.getElementById('atlas');
+const chooseLayer = createMap(atlas.querySelector('[data-map]'));
+atlas.addEventListener('click', e=>{
+  const b=e.target.closest('[data-image]');
+  if(b)showFigure(b);
+});
+function resetRecall(group){
+  group.querySelectorAll('[data-reveal]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  syncRecall(group);
+}
+function syncRecall(group){
+  const full=!group.querySelector('[data-reveal][aria-expanded=false]');
+  const all=group.querySelector('[data-all]');
+  all.textContent=full?'重新遮住':'全部显示';
+  all.setAttribute('aria-pressed',String(full));
+}
+stage.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  const {image,choice,step,sequence:action,removeStep,tab,atlasIndex,reveal,all,clue}=button.dataset;
+  if(image) showFigure(button);
+  if(atlasIndex!==undefined){
+    atlas.showModal();
+    chooseLayer(Number(atlasIndex));
+  }
+  if(tab!==undefined){
+    const group=button.closest('[data-tabs]');
+    setActive(group.querySelectorAll('[data-tab]'),button);
+    group.querySelectorAll('[data-panel]').forEach(item=>{
+      const show=item.dataset.panel===tab;
+      if(show&&item.hidden)item.querySelectorAll('[data-recall]').forEach(resetRecall);
+      item.hidden=!show;
+    });
+  }
+  if(reveal!==undefined || all!==undefined){
+    const group=button.closest('[data-recall]');
+    if(reveal!==undefined)button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+    else group.querySelectorAll('[data-reveal]').forEach(b=>b.setAttribute('aria-expanded',String(button.getAttribute('aria-pressed')!=='true')));
+    syncRecall(group);
+  }
+  if(clue!==undefined){
+    const group=button.closest('[data-evidence]');
+    setActive(group.querySelectorAll('[data-clue]'),button);
+    group.querySelectorAll('[data-mark]').forEach(span=>span.classList.toggle('marked',span.dataset.mark===clue));
+    group.querySelector('[data-explanation-text]').textContent=button.dataset.result;
+  }
+  if (choice !== undefined) {
+    const group = button.closest('[data-question]');
+    setActive(group.querySelectorAll('[data-choice]'), button);
+    const feedback = group.querySelector('.feedback');
+    const correct = button.dataset.correct === 'true';
+    feedback.className = 'feedback ' + (correct ? 'correct' : 'retry');
+    feedback.textContent = (correct ? '判断正确。' : '再核对材料。') + button.dataset.explanation;
+    feedback.scrollIntoView({block:'nearest'});
+  }
+  if (step !== undefined) {
+    sequence.push(Number(step));
+    updateSequence().lastElementChild?.querySelector('button').focus();
+  }
+  if (removeStep !== undefined) {
+    const i = sequence.splice(Number(removeStep), 1)[0];
+    updateSequence();
+    stage.querySelector(`[data-step="${i}"]`).focus();
+  }
+  if (action === 'check') checkSequence();
+  if (action === 'reset') {
+    sequence = [];
+    updateSequence('已清空排序。');
+  }
+});
+
+for (const field of stage.querySelectorAll('[data-write]')) {
+  field.value = draft[field.id] || '';
+  field.addEventListener('input', () => {
+    draft[field.id] = field.value;
+    try { localStorage.setItem(draftKey, JSON.stringify(draft)); } catch {}
+  });
+}
+
+for (const image of stage.querySelectorAll('[data-asset]')) image.src = lesson.images[image.dataset.asset];
+
+document.getElementById('goals').onclick = () => goalsDialog.showModal();
+for (const button of document.querySelectorAll('[data-lesson]')) {
+  button.addEventListener('click', () => {
+    openSlide(slides.find(slide => slide.dataset.chapter === button.dataset.lesson).id);
+  });
+}
+for (const link of document.querySelectorAll('[data-section]')) {
+  link.addEventListener('click', () => openSlide(link.dataset.section));
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+dialog.addEventListener('close', () => imageTrigger?.focus({preventScroll:true}));
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { fullscreen.textContent = '当前无法全屏'; }
+};
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+});
+document.addEventListener('keydown', event => {
+  if (dialog.open || atlas.open || goalsDialog.open || event.ctrlKey || event.metaKey || event.altKey ||
+    event.target.closest('input, select, textarea, summary, [role=button]')) return;
+  const offset = {ArrowLeft:-1, PageUp:-1, ArrowRight:1, PageDown:1}[event.key];
+  if (offset) {
+    event.preventDefault();
+    move(offset);
+  }
+});
+openSlide(slides[0].id, false);
+
+</script></body></html>

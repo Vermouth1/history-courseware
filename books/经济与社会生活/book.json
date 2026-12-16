@@ -1,9 +1,11 @@
 {
+  "id": "economy",
   "label": "选择性必修 2",
   "title": "经济与社会生活",
   "units": [
     {
       "id": "unit-01",
+      "source": "食物生产与社会生活",
       "label": "第一单元",
       "title": "食物生产与社会生活",
       "lessons": [
@@ -14,12 +16,24 @@
     },
     {
       "id": "unit-02",
+      "source": "生产工具与劳作方式",
       "label": "第二单元",
       "title": "生产工具与劳作方式",
       "lessons": [
         { "number": 4, "title": "古代的生产工具与劳作" },
         { "number": 5, "title": "工业革命与工厂制度" },
         { "number": 6, "title": "现代科技进步与人类社会发展" }
+      ]
+    },
+    {
+      "id": "unit-03",
+      "source": "商业贸易与日常生活",
+      "label": "第三单元",
+      "title": "商业贸易与日常生活",
+      "lessons": [
+        { "number": 7, "title": "古代的商业贸易" },
+        { "number": 8, "title": "世界市场与商业贸易" },
+        { "number": 9, "title": "20世纪以来人类的经济与生活" }
       ]
     }
   ]

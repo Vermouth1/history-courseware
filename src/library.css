@@ -9,11 +9,12 @@
   color:var(--ink);
 }
 * { box-sizing:border-box }
+[hidden] { display:none !important }
 body,h1,h2 { margin:0 }
 a { text-decoration:none; color:inherit }
-button,input,select { font:inherit; color:inherit; border:0; background:none }
-button,select { cursor:pointer }
-a:focus-visible,button:focus-visible,select:focus-visible { outline:3px solid #b97834; outline-offset:3px }
+button,input { font:inherit; color:inherit; border:0; background:none }
+button { cursor:pointer }
+a:focus-visible,button:focus-visible { outline:3px solid #b97834; outline-offset:3px }
 svg { flex:none }
 svg:not(.logo svg) { stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
 .wrap { width:min(1100px,89%); margin:auto }
@@ -21,7 +22,6 @@ header { background:#fffefa; border-bottom:1px solid var(--line) }
 .bar,.logo,.search,.heading,.tools,.views,.cover,.lesson,.label,#edition { display:flex; align-items:center }
 .bar { min-height:82px; gap:24px }
 .logo { color:var(--pine); gap:13px; font-size:22px; letter-spacing:1.5px; font-weight:700 }
-select { max-width:30%; font-size:15px }
 .search { margin-left:auto; width:310px; background:#f7f8f4; border:1px solid var(--line); padding:0 12px; gap:9px; height:42px; border-radius:9px; color:#6c7c72 }
 .search:focus-within { border-color:var(--pine); box-shadow:0 0 0 3px #25554012 }
 input { min-width:0; flex:1; outline:none; color:var(--ink); font-size:14px }
@@ -30,6 +30,8 @@ kbd { border:1px solid #d9ded5; background:#fff; padding:0 6px; border-radius:4p
 .heading { margin:clamp(36px,6vh,70px) 0 30px; justify-content:space-between; align-items:flex-end; gap:14px }
 #edition,.label { gap:11px; font-weight:600; letter-spacing:2px; font-size:15px }
 #edition { color:#925932 }
+#all-books { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; font-size:14px; color:var(--pine) }
+#all-books:hover { text-decoration:underline }
 #edition:before,.label:after { content:""; width:30px; height:2px; background:currentColor }
 h1 { font:700 clamp(36px,3.5vw,48px)/1.25 var(--serif); letter-spacing:.05em; margin-top:10px }
 .tools { gap:20px; color:#63736b; font-size:15px; padding-bottom:3px }
@@ -39,6 +41,17 @@ h1 { font:700 clamp(36px,3.5vw,48px)/1.25 var(--serif); letter-spacing:.05em; ma
 .views [aria-pressed=false]:hover { background:#eff2ed }
 #units { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr)); align-items:start; gap:28px; padding-bottom:60px }
 article { background:#fffefa; border-radius:16px; box-shadow:0 5px 16px #1c412b08,0 0 0 1px #22392916; overflow:hidden }
+#books { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:22px; padding-bottom:32px }
+.book-link { display:grid; grid-template-columns:clamp(96px,11vw,145px) minmax(0,1fr) auto; align-items:center; gap:clamp(12px,2vw,24px); min-height:100%; padding:20px }
+.book-link:focus-visible { outline-offset:-4px }
+.book-link:hover { background:#f0f4ec }
+.book-cover { aspect-ratio:420/595; border-radius:5px; overflow:hidden; background:linear-gradient(155deg,#457062,var(--pine)); box-shadow:0 4px 10px #1c412b25 }
+.book-cover img { width:100%; height:100%; display:block; object-fit:cover }
+.book-info { min-width:0; overflow-wrap:anywhere }
+.book-edition,.book-count { display:block; font-size:14px; color:#63736b }
+.book-edition { color:#925932; font-weight:600 }
+.book-info h2 { color:var(--pine); margin:5px 0 9px }
+.book-link > svg { color:var(--pine) }
 .cover { isolation:isolate; position:relative; min-height:clamp(194px,17.8vw,236px); justify-content:space-between; align-items:end; gap:12px; color:white; background:var(--pine); padding:26px 30px; overflow:hidden }
 .cover img,.cover:after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; object-position:50% 16%; transition:transform .45s }
 .cover:after { content:""; z-index:-1; background:linear-gradient(0deg,#0c2827f5 0%,#112c29bb 30%,#1a312d29 74%,transparent) }
@@ -79,15 +92,16 @@ h2 { margin-top:6px; font:700 clamp(24px,2.1vw,30px)/1.4 var(--serif); letter-sp
   .search { width:100% }
   input { font-size:16px }
   kbd { display:none }
-  select { margin-left:auto; max-width:40% }
   .wrap { width:min(91%,550px) }
   .heading { margin:26px 0 20px; position:relative }
   #edition { font-size:13px }
   h1 { font-size:clamp(24px,7vw,32px); margin-top:8px }
   .tools { font-size:13px; padding:0 }
-  #count { position:absolute; top:0; right:0 }
+  .book-open #count { position:absolute; top:0; right:0 }
   .views button { width:32px; height:29px }
-  #units,.list article { grid-template-columns:1fr }
+  #books,#units,.list article { grid-template-columns:1fr }
+  .book-link { padding:14px; grid-template-columns:clamp(76px,24vw,114px) minmax(0,1fr) auto }
+  .book-edition,.book-count { font-size:13px }
   .cover { min-height:clamp(155px,40vw,200px); padding:18px }
   .cover svg { padding:6px }
   h2 { font-size:22px }

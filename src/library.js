@@ -1,25 +1,48 @@
 const $ = selector => document.querySelector(selector);
 const books = window.courseBooks;
 const params = new URLSearchParams(location.search);
-const book = books.find(item => item.id === params.get('book')) || books[0];
-const selector = $('#books');
+const book = books.find(item => item.id === params.get('book'));
+const bookGrid = $('#books');
+const unitGrid = $('#units');
 const query = $('#query');
 
-if (books.length > 1) {
-  selector.hidden = false;
-  for (const item of books) selector.add(new Option(item.label + ' · ' + item.title, item.id));
-  selector.value = book.id;
-  selector.onchange = () => location.search = '?book=' + selector.value;
+if (book) {
+  document.querySelector('main').classList.add('book-open');
+  bookGrid.hidden = true;
+  unitGrid.hidden = false;
+  $('#all-books').hidden = false;
+  $('.views').hidden = false;
+  $('#title').textContent = book.title;
+  $('#edition').textContent = book.label;
+  $('#edition').hidden = false;
+  document.title = book.title + ' · 高中历史课件库';
+  query.placeholder = '搜索单元、课次或标题';
+  query.setAttribute('aria-label', query.placeholder);
 }
-$('#title').textContent = book.title;
-$('#edition').textContent = book.label;
-document.title = book.title + ' · 高中历史课件库';
+$('#empty-message').textContent = book ? '没有找到匹配的课件' : '没有找到匹配的教材';
 
 function clone(id) {
   return $(id).content.firstElementChild.cloneNode(true);
 }
 
-function createCard(unit, lessons) {
+function unitCount(units, lessons) {
+  return units + ' 个单元' + (lessons ? '  ·  ' + lessons + ' 课' : '');
+}
+
+function createBookCard(item) {
+  const card = clone('#book');
+  card.querySelector('.book-link').href = 'index.html?book=' + encodeURIComponent(item.id);
+  card.querySelector('.book-edition').textContent = item.label;
+  card.querySelector('h2').textContent = item.title;
+  const image = card.querySelector('img');
+  if (item.cover) image.src = item.cover;
+  else image.remove();
+  const lessons = item.units.reduce((total, unit) => total + unit.lessons.length, 0);
+  card.querySelector('.book-count').textContent = unitCount(item.units.length, lessons);
+  return card;
+}
+
+function createUnitCard(unit, lessons) {
   const card = clone('#unit');
   const link = card.querySelector('.cover');
   link.href = unit.href;
@@ -40,6 +63,13 @@ function createCard(unit, lessons) {
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s/g, '');
 function render() {
   const term = normalize(query.value);
+  if (!book) {
+    const matches = books.filter(item => normalize(item.label + item.title).includes(term));
+    bookGrid.replaceChildren(...matches.map(createBookCard));
+    $('#count').textContent = matches.length + ' 本教材';
+    $('#empty').hidden = matches.length > 0;
+    return;
+  }
   const cards = [];
   let count = 0;
   for (const unit of book.units) {
@@ -47,17 +77,17 @@ function render() {
     const lessons = match ? unit.lessons : unit.lessons.filter(l =>
       normalize('第' + l.number + '课' + l.title).includes(term));
     if (!match && !lessons.length) continue;
-    cards.push(createCard(unit, lessons));
+    cards.push(createUnitCard(unit, lessons));
     count += lessons.length;
   }
-  $('#units').replaceChildren(...cards);
-  $('#count').textContent = cards.length + ' 个单元' + (count ? '  ·  ' + count + ' 课' : '');
+  unitGrid.replaceChildren(...cards);
+  $('#count').textContent = unitCount(cards.length, count);
   $('#empty').hidden = cards.length > 0;
 }
 
 const buttons = document.querySelectorAll('[data-view]');
 function setView(view) {
-  $('#units').classList.toggle('list', view === 'list');
+  unitGrid.classList.toggle('list', view === 'list');
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
 }
 for (const b of buttons) b.onclick = () => {

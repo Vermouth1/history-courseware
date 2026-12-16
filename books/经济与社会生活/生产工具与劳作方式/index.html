@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二单元 生产工具与劳作方式</title><style>:root {
+  color-scheme: light;
+  --paper:#f8f4e9; --surface:#fffcf4; --ink:#222c26; --muted:#536057;
+  --green:#1f4133; --green-light:#e3ebda; --rust:#833e2e; --line:#d3cbbb;
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html, body { margin:0; height:100% }
+body { display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:var(--paper); color:var(--ink); font-family:var(--sans) }
+button, textarea { font:inherit; color:inherit }
+button { border:1px solid var(--line); border-radius:5px; background:var(--surface); padding:.46em .8em; cursor:pointer }
+button:hover:not(:disabled) { border-color:var(--rust); background:#f1e6d7 }
+button:disabled { opacity:.45; cursor:default }
+:focus-visible { outline:3px solid #9a4936; outline-offset:3px }
+h1:focus { outline:none }
+p { margin:0 0 .64em; line-height:1.56 }
+p:last-child { margin-bottom:0 }
+h2 { font-size:1em; margin:0 0 .45em }
+figure, blockquote { margin:0 }
+.top, .bottom {
+  min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  background:var(--surface); padding:8px clamp(14px,4vw,70px); font-size:15px;
+}
+.top { border-bottom:1px solid var(--line) }
+.bottom { border-top:1px solid var(--line) }
+.brand, .controls, .bottom nav { display:flex; align-items:center; gap:10px }
+.brand span { padding:.28em .55em; color:#fff8e9; background:var(--green); font:700 16px var(--serif) }
+.brand strong { color:var(--green); font-size:16px }
+#position { color:var(--muted); font-variant-numeric:tabular-nums }
+.sections button { background:transparent; border-color:transparent; padding:.4em .65em }
+.sections button[aria-pressed=true] { color:var(--green); background:var(--green-light) }
+#stage { overflow:auto; scrollbar-gutter:stable }
+.slide { width:min(100%,1560px); margin-inline:auto; padding:clamp(20px,4vh,44px) clamp(20px,5vw,78px); font-size:clamp(19px,1.65vw,28px) }
+.slide-heading { margin:0 0 clamp(15px,2.7vh,28px) }
+h1 { font:750 clamp(34px,3.6vw,60px)/1.16 var(--serif); letter-spacing:-.025em; margin:0 }
+.note, .source { color:var(--muted); font-size:.68em; line-height:1.42 }
+.source { border-top:1px solid var(--line); margin:1em 0 0; padding-top:.64em }
+.lede { font-size:1.04em }
+.primary { background:var(--green); border-color:var(--green); color:#fff9eb; font-weight:700 }
+.primary:hover:not(:disabled) { background:#315941; border-color:#315941 }
+.subtle { font-size:.72em; padding:.35em .6em; text-align:left; color:var(--green) }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,3vw,42px); align-items:start }
+.figure { min-width:0 }
+.figure button { display:block; width:100%; border:0; padding:0; background:#efe9da; overflow:hidden }
+.figure img { display:block; width:100%; height:clamp(125px,24vh,300px); object-fit:contain }
+.figure figcaption { display:grid; gap:4px; margin-top:.45em; font-weight:650; font-size:.78em }
+.figure figcaption small { color:var(--muted); font-weight:400; font-size:.82em }
+.evidence-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,3vw,36px); margin-bottom:.65em }
+.quote {
+  background:var(--surface); padding:.85em .95em; border:1px solid var(--line); border-radius:4px;
+}
+.quote { border-left:4px solid #ab684d }
+.quote h2 { color:var(--green) }
+.quote blockquote { font-family:var(--serif); font-size:.95em; line-height:1.62 }
+.quote .note { margin-top:.6em }
+.answer { margin:.7em 0 0; font-size:.83em }
+.answer summary { color:var(--rust); cursor:pointer; padding:.23em 0; font-weight:750 }
+.answer > div { background:#efe8d8; margin:.45em 0 0; border-left:3px solid #a87e50; padding:.65em .8em }
+.question h2 { font-size:.9em }
+.choices, .segmented, .location-list, .sequence-controls { display:flex; flex-wrap:wrap; gap:7px }
+.choices button, .segmented button, .sequence-controls button { font-size:.73em }
+.choices button { text-align:left }
+[aria-pressed=true]:is(button) { background:var(--green-light); color:var(--green); border-color:#647d62; font-weight:700 }
+.feedback { font-size:.76em; margin:.45em 0 0; line-height:1.43 }
+.feedback:not(:empty) { padding:.52em .68em; background:#f2e8d3; border-left:3px solid #a56832 }
+.feedback.correct { background:#e6eddd; border-color:#507050 }
+.process { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:1em 0 .6em; padding:0; gap:12px }
+.process button { width:100%; min-height:2.6em; text-align:center; font-size:.9em }
+.process-detail { background:#e7eddf; border-left:4px solid var(--green); padding:.55em .85em; font-size:.94em }
+.callout { color:var(--green); font-size:.86em; border-left:3px solid #6a8060; background:#edf0e4; padding:.55em .75em; margin:.72em 0 0 }
+.transition-pair { display:grid; grid-template-columns:1fr auto 1fr; gap:15px; align-items:center; margin:.7em 0 }
+.transition-pair article { min-height:7em; align-self:stretch; padding:.8em; background:#f0e8d8; border:1px solid var(--line) }
+.transition-pair article:last-child { background:#e7eddf }
+.transition-pair h2 { color:var(--green) }
+.map-time { font-size:.88em; margin:.47em 0 .58em; color:var(--muted) }
+.map-layout { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(240px,1fr); gap:clamp(14px,2vw,30px); align-items:start }
+.map-panel { min-width:0; background:#dce7e1; border:1px solid #aebfb1; overflow:hidden }
+.map-panel svg { display:block; width:100%; max-height:44vh; overflow:hidden }
+.map-legend { margin:0; padding:.4em .62em; border-top:1px solid #aebfb1; background:#ecf1e8; font-size:.58em }
+.land { fill:#ebddbf; stroke:#918a72; stroke-width:.7 }
+.gridline { stroke:#92a99f; stroke-width:.65; stroke-dasharray:3 4 }
+.river { fill:none; stroke:#236c7c; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.route { fill:none; stroke:#a3472f; stroke-width:2.6; stroke-dasharray:6 3 }
+.marker { cursor:pointer }
+.marker-hit { fill:transparent }
+.marker-dot { fill:#37634c; stroke:#fff8e9; stroke-width:2 }
+.marker.selected .marker-dot, .marker:hover .marker-dot, .marker:focus .marker-dot { fill:#a34e32; stroke:#fff; stroke-width:3 }
+.map-label { font:700 13px var(--sans); fill:#263d31; paint-order:stroke; stroke:#f7f4e6; stroke-width:3.3px; stroke-linejoin:round; pointer-events:none }
+.location-list button { padding:.35em .47em; font-size:.7em }
+[data-map-info] { border-top:1px solid var(--line); margin:.68em 0 0; padding:.58em 0 0 }
+[data-map-info] h2 { font-size:.82em; color:var(--green) }
+[data-map-info] p { font-size:.88em; margin-bottom:.44em }
+[data-map-info] p.note { font-size:.65em }
+.map-image { font-size:.74em }
+.relation-layout { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) }
+.sequence h2 { font-size:.94em }
+.sequence-options { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.sequence-options button { font-size:.8em; text-align:left }
+#sequence-result { display:grid; gap:.16em; padding-left:1.4em; margin:.55em 0; font-size:.79em; line-height:1.4 }
+#sequence-result:empty { display:none }
+#sequence-result button { border:0; background:#e8eee1; color:var(--green); padding:.24em .4em; text-align:left }
+#sequence-result p { margin:.08em 0 .15em; font-size:.86em }
+.sequence-controls { margin:.55em 0 }
+.write-label { display:block; margin:0 0 .65em; line-height:1.5; font-size:1em; font-weight:700; color:var(--green) }
+textarea { width:100%; border:1px solid #b4b5a4; background:var(--surface); border-radius:5px; resize:vertical; min-height:6em; font-size:.86em; padding:.55em }
+dialog { border:0; border-radius:5px; background:var(--surface); color:var(--ink); padding:16px; max-width:94vw; max-height:94vh }
+dialog::backdrop { background:#13221ad9 }
+dialog form { text-align:right; margin-bottom:10px }
+dialog img { display:block; width:min(78vw,1000px); max-height:62vh; object-fit:contain; margin:auto; background:#f0eadb }
+dialog .answer { max-width:min(78vw,1000px); font-size:clamp(16px,1.4vw,23px); line-height:1.45 }
+dialog figcaption { margin-top:.55em; color:var(--muted) }
+#goals-dialog { width:min(930px,92vw); padding:1.2em; font-size:clamp(18px,1.5vw,25px) }
+#goals-dialog form { float:right; font-size:.75em }
+#goals-dialog h2 { color:var(--green) }
+#goals-dialog .quote { clear:both; margin-top:.65em }
+.recap { margin:0 }
+.recap dt { color:var(--green); font-weight:750 }
+.recap dd { margin:.2em 0 .85em; line-height:1.55; font-size:.94em }
+.exit { background:var(--surface); border:1px solid var(--line); padding:1em }
+@media (max-width:820px) {
+  .top, .bottom { font-size:13px; min-height:48px }
+  .brand strong { font-size:14px }
+  .bottom .sections { display:none }
+  .slide { padding:22px clamp(16px,4vw,36px) }
+  .map-layout { grid-template-columns:1fr }
+  .map-panel svg { max-height:none }
+}
+@media (max-width:620px) {
+  .top, .brand, .controls { gap:6px; white-space:nowrap }
+  .brand strong { display:none }
+  .split { grid-template-columns:1fr; gap:14px }
+  .process { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  .transition-pair { grid-template-columns:1fr; gap:0 }
+  .transition-pair article { min-height:0 }
+  .transition-pair > span { transform:rotate(90deg); justify-self:center }
+  .evidence-grid { grid-template-columns:1fr }
+  .evidence-grid .figure button { width:40%; flex-shrink:0 }
+  .evidence-grid .figure { display:flex; align-items:center; gap:10px }
+  .evidence-grid .figure img { height:95px }
+  .evidence-grid figcaption { margin:0 }
+}
+
+.brand nav { display:flex; gap:5px }
+.brand [data-lesson] { white-space:nowrap; padding:.38em .78em }
+.brand [data-lesson][aria-pressed=true] { background:var(--green); color:#fffaf0 }
+
+.lede { font-size:.91em }
+.lede b,.body-text strong, .fields h2 { color:var(--rust) }
+.figure figcaption { display:flex; align-items:center; justify-content:space-between; gap:.45em; line-height:1.35 }
+.figure figcaption small { display:block; margin-top:.2em }
+.figure figcaption button { flex:none; width:auto; font-weight:500; font-size:.86em; padding:.35em .5em; background:var(--green-light); color:var(--green); border:1px solid #96a687 }
+.cols2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1em }
+[data-tabs] > .segmented { gap:.5em; margin-bottom:.72em }
+[data-tabs] > .segmented button { flex:1; font-size:.85em; padding:.51em .35em }
+[data-panel] { animation:show .18s ease-out }
+@keyframes show {from { opacity:.45 } to { opacity:1 }}
+@media(prefers-reduced-motion:reduce) { [data-panel] { animation:none } }
+.process-detail { line-height:1.55; font-size:.89em }
+.feature,.body-text { font-size:.91em; line-height:1.55 }
+.feature h2,.recap h2,#water h2,#workshop h2 { color:var(--green) }
+.feature .figure img { height:clamp(210px,35vh,410px) }
+.feature .cols2 .figure img { height:clamp(152px,28vh,310px) }
+.footline,.table-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.75em }
+.footline { border-top:1px solid var(--line); padding-top:.6em; margin-top:.72em }
+.footline span { margin-left:auto; color:var(--muted); font-size:.68em }
+.text-link { padding:0; border:0; background:none; color:var(--green); text-align:left; font-weight:650; text-decoration:underline; text-decoration-color:#9a6a47; text-underline-offset:.22em }
+.footline .text-link { font-size:.76em }
+#water .cols2 .figure img { height:clamp(165px,29vh,315px) }
+#water .quote,.relation-layout .quote { font-size:.85em }
+.quote + .quote,.quote + p { margin-top:.68em }
+#water .body-text { margin:.6em 0; font-size:.84em }
+.question h2 { line-height:1.43 }
+.table-tools { justify-content:space-between; margin-bottom:.52em }
+.table-tools h2 { font-size:.91em; margin:0 }
+[data-recall] table { width:100%; border-collapse:collapse; font-size:.82em; table-layout:fixed; line-height:1.45 }
+[data-recall] th,[data-recall] td { padding:.64em .82em; text-align:left; border-bottom:1px solid var(--line) }
+[data-recall] thead th { background:var(--green); color:var(--surface) }
+[data-recall] thead th:first-child { width:29% }
+[data-recall] thead th:nth-child(2) { background:var(--rust); width:22% }
+[data-recall] tbody th { color:var(--green) }
+[data-recall] tbody tr:nth-child(odd) { background:var(--surface) }
+[data-recall] td.covered { position:relative; background:#f3e4d2; padding:0 }
+[data-reveal] { position:absolute; inset:0; width:100%; height:100%; padding:0 .3em; background:none; color:var(--rust); font-weight:700; border:0 }
+[data-reveal][aria-expanded=false] .solution,[data-reveal][aria-expanded=true] .cover { display:none }
+[data-reveal] .cover { font-size:1.2em }
+.milestones table { font-size:.78em }
+.milestones td,.milestones th { padding-block:.57em }
+#atlas { width:min(1240px,94vw); font-size:clamp(19px,1.65vw,25px); padding:1em }
+#atlas form { font-size:.75em; float:right }
+#atlas .map-time { clear:both }
+.map-layout { grid-template-columns:minmax(0,1.95fr) minmax(0,1fr) }
+.map-label { font-size:15px }
+.map-time { font-size:.83em }
+[data-map-info] p { font-size:.81em }
+#work-progress { margin-bottom:.65em; font-size:.78em }
+#workshop .choices { display:grid; grid-template-columns:1fr 1fr }
+#workshop .choices button { text-align:center; font-size:.89em; padding:.56em .33em }
+#workshop .sequence-controls { margin-top:1.1em }
+.figures-data { margin:.95em 0; font-size:.89em }
+.figures-data > div { background:var(--surface); padding:1em; border-left:4px solid var(--green) }
+.figures-data strong { display:block; font-size:1.8em; color:var(--rust); margin-bottom:.3em }
+[data-evidence] .segmented { margin-top:.75em }
+[data-evidence] .marked { background:#f4d59c; box-shadow:0 2px #a96332 }
+#workers .body-text { font-size:.85em }
+#workers .cols2 { gap:.7em }
+#workers .figure figcaption { font-size:.74em }
+#rescue .quote { font-size:.91em }
+#rescue .choices { display:grid }
+#rescue .choices button { line-height:1.48 }
+.fields { font-size:.89em }
+.fields h2 { margin-bottom:.16em }
+.recap { font-size:.87em; grid-template-columns: minmax(0, .82fr) minmax(0,1.25fr) }
+.recap .figure img { height:clamp(135px,22vh,260px) }
+.reflection { margin-top:.75em }
+.reflection .write-label { font-size:.85em; margin-bottom:.38em }
+.reflection textarea { min-height:2.75em; display:block; font-size:.82em; padding:.35em .6em }
+.reflection .answer { margin-top:.25em }
+.reflection .answer > div { margin-top:.2em; padding:.35em .55em }
+@media(min-width:821px) and (max-height:820px) {
+  .slide { padding-block:18px }
+  .slide-heading { margin-bottom:15px }
+  .source { margin-top:.7em }
+  #review .source { margin-top:.45em }
+}
+@media(max-width:820px) {
+  .map-layout,.split { grid-template-columns:1fr }
+  .brand strong { display:none }
+  #atlas form { float:none }
+  .feature .figure img { height:235px }
+  .footline { gap:.66em }
+  .footline span { margin-left:0 }
+}
+@media(max-width:660px) {
+  .brand [data-lesson],.controls button { padding:.4em .52em }
+  [data-tabs] > .segmented button { flex:1 0 40%; font-size:.8em }
+  [data-recall] table,[data-recall] tbody,[data-recall] tr,[data-recall] tbody th,[data-recall] td { display:block; width:100% }
+  [data-recall] thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  [data-recall] tr { margin-bottom:.85em }
+  [data-recall] tbody th { background:var(--green-light) }
+  [data-recall] .covered { min-height:2.8em }
+  [data-recall] .covered:before { content:attr(data-label); position:absolute; top:.8em; left:.8em; font-size:.78em; color:var(--muted) }
+  [data-reveal] { padding-left:5em }
+  .table-tools h2 { font-size:.8em }
+  .figure figcaption { flex-direction:column; align-items:start }
+  .evidence-grid .figure > button img,.feature .cols2 .figure img,#water .cols2 .figure img { height:112px }
+  .evidence-grid .figure figcaption button { width:auto }
+  .cols2 { grid-template-columns:1fr }
+}
+@media(max-width:380px) {
+  .top { padding-inline:6px }
+  .brand [data-lesson],.controls button { padding:.4em .25em }
+}
+@media(min-width:821px) {
+  #craft .cols3 .figure img { height:clamp(100px,18vh,230px) }
+  #craft .cols3 { margin-bottom:.46em }
+  #craft .cols3 + .process-detail { font-size:.82em; margin-bottom:.42em }
+  #craft .footline { margin-top:.5em; padding-top:.4em }
+  #craft .question .feedback { padding-block:.36em }
+}
+@media(min-width:821px) and (max-aspect-ratio:3/2) {
+  .figure figcaption button { padding:.34em }
+}
+
+.lesson-summary .objective { display:flex; align-items:baseline; gap:.85em; color:var(--muted); font-size:.81em; margin:0 0 .92em }
+.lesson-summary .objective b { color:var(--green); white-space:nowrap }
+.lesson-summary .objective span { margin-left:auto; white-space:nowrap; font-size:.88em }
+.lesson-summary h2 { font-size:1em; color:var(--green); border-bottom:2px solid #78916e; padding-bottom:.38em }
+.lesson-summary ul { margin:.52em 0 0; padding-left:1.24em; font-size:.84em; line-height:1.48 }
+.lesson-summary li + li { margin-top:.32em }
+.lesson-summary li::marker { color:var(--rust) }
+.lesson-summary .reflection { margin-top:.8em }
+.lesson-summary .write-label { font-size:.86em; margin-bottom:.38em }
+.lesson-summary textarea { min-height:3em; display:block; font-size:.81em; padding:.32em .6em }
+.lesson-summary .answer { margin-top:.3em }
+.lesson-summary .answer > div { margin-top:.15em; padding:.36em .64em }
+@media(min-width:821px) and (max-height:820px) {
+  .slide[id^="recap-"] { padding-block:16px }
+  .slide[id^="recap-"] .slide-heading { margin-bottom:12px }
+  .lesson-summary ul { font-size:.81em; line-height:1.43 }
+  .lesson-summary .reflection { margin-top:.6em }
+  .lesson-summary .answer { font-size:.79em }
+}
+@media(max-width:1080px) and (min-width:821px) {
+  .bottom { gap:6px; padding-inline:1.6vw; font-size:clamp(12px,1.42vw,15px); white-space:nowrap }
+  .bottom .sections { gap:2px }
+  .sections button { padding:.38em .42em }
+}
+@media(max-width:820px) {
+  .lesson-summary .split { grid-template-columns:1fr }
+  .lesson-summary .objective { display:block }
+  .lesson-summary .objective span { display:block }
+}
+</style></head>
+<body>
+<header class="top"><div class="brand"><strong>第二单元　生产工具与劳作方式</strong>
+  <nav aria-label="选择课次"><button data-lesson="4" aria-pressed="true">第4课</button><button data-lesson="5" aria-pressed="false">第5课</button><button data-lesson="6" aria-pressed="false">第6课</button></nav>
+</div><div class="controls"><button id="goals">单元课标</button><button id="fullscreen">全屏</button></div></header>
+<main id="stage"><section class="slide" id="tools" data-chapter="4" aria-labelledby="tools-title" >
+    <header class="slide-heading"><h1 id="tools-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <p class="lede"><b>{{text:intro-1}}</b>　{{text:intro-2}}</p>
+  <div class="evidence-grid cols3"><figure class="figure" ><button type="button" data-image="19_1" aria-label="放大河姆渡遗址出土的石制农具"><img data-asset="19_1" alt="河姆渡遗址出土的石制农具"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="19_1" data-obs aria-label="观察河姆渡遗址出土的石制农具">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="19_2" aria-label="放大殷墟妇好墓出土的铜铲"><img data-asset="19_2" alt="殷墟妇好墓出土的铜铲"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="19_2" data-obs aria-label="观察殷墟妇好墓出土的铜铲">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="19_0" aria-label="放大河南辉县出土的战国铁犁铧"><img data-asset="19_0" alt="河南辉县出土的战国铁犁铧"></button>
+    <figcaption><div><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></div><button data-image="19_0" data-obs aria-label="观察河南辉县出土的战国铁犁铧">观察点</button></figcaption></figure></div>
+  <div data-tabs><div class="segmented" role="group" aria-label="耕作工具的材质"><button type="button" data-tab="0" aria-pressed="true">石器</button><button type="button" data-tab="1" aria-pressed="false">青铜器</button><button type="button" data-tab="2" aria-pressed="false">铁器</button></div>
+    <div data-panel="0" ><p class="process-detail">{{text:paragraph-1}}</p></div><div data-panel="1" hidden><p class="process-detail">{{text:paragraph-2}}</p></div><div data-panel="2" hidden><p class="process-detail">{{text:paragraph-3}}</p></div></div>
+  <div class="footline"><button class="subtle atlas" data-atlas-index="1" aria-haspopup="dialog">在地图上找三件农具 ↗</button><button class="subtle atlas" data-atlas-index="0" aria-haspopup="dialog">看冶铁技术的传播 ↗</button><span>教材第19—20页</span></div>
+  </section>
+<section class="slide" id="water" data-chapter="4" aria-labelledby="water-title" hidden>
+    <header class="slide-heading"><h1 id="water-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div class="split">
+    <div><div class="evidence-grid cols2"><figure class="figure" ><button type="button" data-image="20_1" aria-label="放大翻车"><img data-asset="20_1" alt="翻车"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="20_1" data-obs aria-label="观察翻车">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="20_0" aria-label="放大筒车"><img data-asset="20_0" alt="筒车"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="20_0" data-obs aria-label="观察筒车">观察点</button></figcaption></figure></div>
+      <article class="quote"><h2>{{text:heading-1}}</h2><blockquote>{{text:quotation-1}}</blockquote><p class="note">{{text:paragraph-1}}</p></article>
+    </div>
+    <div><h2>{{text:heading-2}}</h2>
+      <div data-tabs><div class="segmented" role="group" aria-label="耕作方式"><button type="button" data-tab="0" aria-pressed="true">刀耕</button><button type="button" data-tab="1" aria-pressed="false">锄耕</button><button type="button" data-tab="2" aria-pressed="false">犁耕</button></div>
+    <div data-panel="0" ><p class="process-detail">{{text:paragraph-2}}</p></div><div data-panel="1" hidden><p class="process-detail">{{text:paragraph-3}}</p></div><div data-panel="2" hidden><p class="process-detail">{{text:paragraph-4}}</p></div></div>
+      <p class="body-text">{{text:paragraph-5}}</p>
+      <section class="question" data-question="wheel"><h2>{{text:heading-3}}</h2><div class="choices" role="group" aria-label="选择判断">
+    <button type="button" aria-pressed="false" data-choice="0" data-correct="false" data-explanation="看左图上方，人正用脚踩动翻车。再找找右图水轮边缘的筒。">翻车</button><button type="button" aria-pressed="false" data-choice="1" data-correct="true" data-explanation="唐朝出现的筒车借水力转动，水筒随轮升高，把水送进水槽，节省人力。">筒车</button>
+    </div><p class="feedback" aria-live="polite"></p></section>
+    </div>
+  </div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="craft" data-chapter="4" aria-labelledby="craft-title" hidden>
+    <header class="slide-heading"><h1 id="craft-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-tabs><div class="segmented" role="group" aria-label="观察古代手工业"><button type="button" data-tab="0" aria-pressed="true">纺织</button><button type="button" data-tab="1" aria-pressed="false">制陶与烧瓷</button><button type="button" data-tab="2" aria-pressed="false">金属冶炼</button></div>
+    <div data-panel="0" ><div class="split feature"><div><figure class="figure" ><button type="button" data-image="21_0" aria-label="放大成都老官山汉墓出土的蜀锦提花机模型"><img data-asset="21_0" alt="成都老官山汉墓出土的蜀锦提花机模型"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="21_0" data-obs aria-label="观察成都老官山汉墓出土的蜀锦提花机模型">观察点</button></figcaption></figure></div><div><h2>{{text:heading-1}}</h2>
+      <p>{{text:paragraph-1}}</p>
+      <p>{{text:paragraph-2}}</p>
+      <details class="answer"><summary>{{text:prompt-1}}</summary><div>它证明汉代成都已有复杂的织造技术。要判断当时普通家庭是否普遍使用，还要寻找更多证据。</div></details></div></div></div><div data-panel="1" hidden><div class="evidence-grid cols3"><figure class="figure" ><button type="button" data-image="21_2" aria-label="放大工匠使用坯车制坯"><img data-asset="21_2" alt="工匠使用坯车制坯"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="21_2" data-obs aria-label="观察工匠使用坯车制坯">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="21_3" aria-label="放大匣钵"><img data-asset="21_3" alt="匣钵"></button>
+    <figcaption><div><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></div><button data-image="21_3" data-obs aria-label="观察匣钵">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="21_1" aria-label="放大南宋支钉垫饼"><img data-asset="21_1" alt="南宋支钉垫饼"></button>
+    <figcaption><div><span>{{text:caption-4}}</span><small>{{text:note-4}}</small></div><button data-image="21_1" data-obs aria-label="观察南宋支钉垫饼">观察点</button></figcaption></figure></div>
+      <p class="process-detail">{{text:paragraph-3}}</p>
+      <section class="question" data-question="kiln"><h2>{{text:heading-2}}</h2><div class="choices" role="group" aria-label="选择判断">
+    <button type="button" aria-pressed="false" data-choice="0" data-correct="false" data-explanation="坯车控制制坯时的形状。">坯车</button><button type="button" aria-pressed="false" data-choice="1" data-correct="false" data-explanation="匣钵主要防止烟气污损。">匣钵</button><button type="button" aria-pressed="false" data-choice="2" data-correct="true" data-explanation="支钉把器物支起来，减少粘连。">支钉</button>
+    </div><p class="feedback" aria-live="polite"></p></section></div><div data-panel="2" hidden><div class="split feature"><div><div class="evidence-grid cols2"><figure class="figure" ><button type="button" data-image="22_0" aria-label="放大战国时期双镰铁范"><img data-asset="22_0" alt="战国时期双镰铁范"></button>
+    <figcaption><div><span>{{text:caption-5}}</span><small>{{text:note-5}}</small></div><button data-image="22_0" data-obs aria-label="观察战国时期双镰铁范">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="22_1" aria-label="放大水排复原模型"><img data-asset="22_1" alt="水排复原模型"></button>
+    <figcaption><div><span>{{text:caption-6}}</span><small>{{text:note-6}}</small></div><button data-image="22_1" data-obs aria-label="观察水排复原模型">观察点</button></figcaption></figure></div></div><div><h2>{{text:heading-3}}</h2><p>{{text:paragraph-4}}</p><p>{{text:paragraph-5}}</p><p class="callout">{{text:paragraph-6}}</p></div></div></div></div>
+  <div class="footline"><button class="subtle atlas" data-atlas-index="2" aria-haspopup="dialog">定位成都、南阳与曲阳 ↗</button><span>教材第21—22页 · 手工业工具的进步</span></div>
+  </section>
+<section class="slide" id="forms" data-chapter="4" aria-labelledby="forms-title" hidden>
+    <header class="slide-heading"><h1 id="forms-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-recall><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div>
+  <table><thead><tr><th scope="col">生产场景</th><th scope="col">劳作方式</th><th scope="col">组织特点</th></tr></thead>
+  <tbody><tr><th scope="row">{{text:table-cell-1}}</th><td data-label="劳作方式" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">农业家庭式</span></button></td><td data-label="组织特点" class="">{{text:table-cell-2}}</td></tr><tr><th scope="row">{{text:table-cell-3}}</th><td data-label="劳作方式" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">农业庄园式</span></button></td><td data-label="组织特点" class="">{{text:table-cell-4}}</td></tr><tr><th scope="row">{{text:table-cell-5}}</th><td data-label="劳作方式" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">手工业家庭式</span></button></td><td data-label="组织特点" class="">{{text:table-cell-6}}</td></tr><tr><th scope="row">{{text:table-cell-7}}</th><td data-label="劳作方式" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">手工业作坊式</span></button></td><td data-label="组织特点" class="">{{text:table-cell-8}}</td></tr></tbody></table></div>
+  <p class="callout">{{text:paragraph-1}}</p>
+  <div class="footline"><button class="text-link" data-image="23_0">看殷墟制骨作坊</button><button class="text-link" data-image="23_1">看定窑作坊</button><button class="subtle atlas" data-atlas-index="3" aria-haspopup="dialog">比较欧洲庄园 ↗</button><span>教材第22—23页</span></div>
+  </section>
+<section class="slide" id="family" data-chapter="4" aria-labelledby="family-title" hidden>
+    <header class="slide-heading"><h1 id="family-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div class="split relation-layout">
+    <div>
+      <article class="quote"><h2>{{text:heading-1}}</h2><blockquote>{{text:quotation-1}}</blockquote><p class="note">{{text:paragraph-1}}</p></article>
+      <article class="quote"><h2>{{text:heading-2}}</h2><blockquote>{{text:quotation-2}}</blockquote><p class="note">{{text:paragraph-2}}</p></article>
+      <details class="answer"><summary>{{text:prompt-1}}</summary><div>铁犁牛耕为独立耕作创造了条件。战国时期，统治者又以赋税政策鼓励分户。两者共同推动了家庭式劳作。</div></details>
+    </div>
+    <div class="sequence">
+      <h2>{{text:heading-3}}</h2>
+      <div class="sequence-options"><button data-step="2">家庭内部耕织分工</button><button data-step="0">铁犁牛耕逐步推广</button><button data-step="3">小农经济支撑社会运转</button><button data-step="1">一家一户可以独立耕作</button></div>
+      <ol id="sequence-result" aria-label="已排列的环节"></ol>
+      <div class="sequence-controls"><button class="primary" data-sequence="check">检查顺序</button><button data-sequence="reset">重新排列</button></div>
+      <p class="feedback" id="sequence-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="recap-4" data-chapter="4" aria-labelledby="recap-4-title" hidden>
+    <header class="slide-heading"><h1 id="recap-4-title" tabindex="-1">{{text:title}}</h1></header>
+    
+    <div class="lesson-summary">
+      <p class="objective"><b>{{text:paragraph-1}}</b>　{{text:paragraph-2}}<span>{{text:paragraph-3}}</span></p>
+      <div class="split">
+        <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
+      </div>
+      <div class="reflection">
+        <label class="write-label" for="summary-response-4">{{text:prompt-1}}</label><textarea id="summary-response-4" data-write rows="2"></textarea>
+        <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-4}}</p></div></details>
+      </div>
+    </div>
+  </section>
+<section class="slide" id="mill" data-chapter="5" aria-labelledby="mill-title" hidden>
+    <header class="slide-heading"><h1 id="mill-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <p class="lede"><b>{{text:intro-1}}</b>　{{text:intro-2}}</p>
+  <div class="evidence-grid cols3"><figure class="figure" ><button type="button" data-image="21_0" aria-label="放大成都老官山汉墓出土的蜀锦提花机模型"><img data-asset="21_0" alt="成都老官山汉墓出土的蜀锦提花机模型"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="21_0" data-obs aria-label="观察成都老官山汉墓出土的蜀锦提花机模型">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="25_0" aria-label="放大工业革命期间的纺织工厂车间"><img data-asset="25_0" alt="工业革命期间的纺织工厂车间"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="25_0" data-obs aria-label="观察工业革命期间的纺织工厂车间">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="25_1" aria-label="放大用来锻造大型锻件的蒸汽锤"><img data-asset="25_1" alt="用来锻造大型锻件的蒸汽锤"></button>
+    <figcaption><div><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></div><button data-image="25_1" data-obs aria-label="观察用来锻造大型锻件的蒸汽锤">观察点</button></figcaption></figure></div>
+  <div data-tabs><div class="segmented" role="group" aria-label="从手工到机器生产"><button type="button" data-tab="0" aria-pressed="true">手工作坊</button><button type="button" data-tab="1" aria-pressed="false">手工工场</button><button type="button" data-tab="2" aria-pressed="false">机器工厂</button></div>
+    <div data-panel="0" ><p class="process-detail">{{text:paragraph-1}}</p></div><div data-panel="1" hidden><p class="process-detail">{{text:paragraph-2}}</p></div><div data-panel="2" hidden><p class="process-detail">{{text:paragraph-3}}</p></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="rules" data-chapter="5" aria-labelledby="rules-title" hidden>
+    <header class="slide-heading"><h1 id="rules-title" tabindex="-1">{{text:title}}</h1></header>
+    
+ <div class="split feature">
+   <div><figure class="figure" ><button type="button" data-image="25_0" aria-label="放大工业革命期间的纺织工厂车间"><img data-asset="25_0" alt="工业革命期间的纺织工厂车间"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="25_0" data-obs aria-label="观察工业革命期间的纺织工厂车间">观察点</button></figcaption></figure><p class="callout">{{text:paragraph-1}}</p></div>
+   <div id="workshop">
+     <h2>{{text:heading-1}}</h2>
+     <div id="work-progress" class="note" aria-live="polite"></div>
+     <p id="work-task"></p>
+     <div class="choices" role="group" aria-label="选择管理办法"><button data-rule="0">统一调配原料</button><button data-rule="1">分班轮换</button><button data-rule="2">制定厂规</button><button data-rule="3">流水线协作</button></div>
+     <p id="work-feedback" class="feedback" aria-live="polite"></p>
+     <div class="sequence-controls"><button class="primary" id="work-next" disabled>下一题</button><button id="work-reset">重新练习</button></div>
+   </div>
+ </div>
+ <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="industry" data-chapter="5" aria-labelledby="industry-title" hidden>
+    <header class="slide-heading"><h1 id="industry-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div class="map-widget" data-map="industry">
+  <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">中国近代工厂</button><button type="button" data-layer="1" aria-pressed="false">欧洲城市与工运</button><button type="button" data-layer="2" aria-pressed="false">美国工人运动</button></div>
+  <p class="map-time" data-time></p>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
+  <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="clock" data-chapter="5" aria-labelledby="clock-title" hidden>
+    <header class="slide-heading"><h1 id="clock-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-tabs><div class="segmented" role="group" aria-label="工业化对生活的影响"><button type="button" data-tab="0" aria-pressed="true">时间观念</button><button type="button" data-tab="1" aria-pressed="false">城市与乡村</button><button type="button" data-tab="2" aria-pressed="false">交通与流动</button><button type="button" data-tab="3" aria-pressed="false">初等教育</button></div>
+    <div data-panel="0" ><div class="split feature"><figure class="figure" ><button type="button" data-image="28_0" aria-label="放大伦敦伊丽莎白塔"><img data-asset="28_0" alt="伦敦伊丽莎白塔"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="28_0" data-obs aria-label="观察伦敦伊丽莎白塔">观察点</button></figcaption></figure><div><h2>{{text:heading-1}}</h2><p>{{text:paragraph-1}}</p><p>{{text:paragraph-2}}</p>
+      <section class="question" data-question="time"><h2>{{text:heading-2}}</h2><div class="choices" role="group" aria-label="选择判断">
+    <button type="button" aria-pressed="false" data-choice="0" data-correct="true" data-explanation="机器生产与交通运输都要求人们遵守统一时间。">生活需要更精确的协作</button><button type="button" aria-pressed="false" data-choice="1" data-correct="false" data-explanation="公共计时设施的增加不能证明人人都有私人钟表。">人人都有了怀表</button>
+    </div><p class="feedback" aria-live="polite"></p></section></div></div></div><div data-panel="1" hidden><div class="split feature"><figure class="figure" ><button type="button" data-image="27_0" aria-label="放大伦敦哥伦比亚路市场"><img data-asset="27_0" alt="伦敦哥伦比亚路市场"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="27_0" data-obs aria-label="观察伦敦哥伦比亚路市场">观察点</button></figcaption></figure><div><article class="quote"><h2>{{text:heading-3}}</h2><blockquote>{{text:quotation-1}}</blockquote><p class="note">{{text:paragraph-3}}</p></article>
+    <p>{{text:paragraph-4}}</p></div></div></div><div data-panel="2" hidden><div class="split figures-data">
+      <div><h2>{{text:heading-4}}</h2><strong>4,000 多千米</strong><p>{{text:paragraph-5}}</p></div>
+      <div><h2>{{text:heading-5}}</h2><strong>2.5 万千米</strong><p>{{text:paragraph-6}}</p></div></div>
+      <section class="question" data-question="distance"><h2>{{text:heading-6}}</h2><div class="choices" role="group" aria-label="选择判断">
+    <button type="button" aria-pressed="false" data-choice="0" data-correct="false" data-explanation="先辨别两组数据分别统计哪种交通设施。">能</button><button type="button" aria-pressed="false" data-choice="1" data-correct="true" data-explanation="运河和铁路是两种设施。两组数据可以说明水陆运输网的发展，不能算铁路增长率。">不能</button>
+    </div><p class="feedback" aria-live="polite"></p></section></div><div data-panel="3" hidden><div class="split"><div><article class="quote"><h2>{{text:heading-7}}</h2><blockquote>{{text:quotation-2}}</blockquote><p class="note">{{text:paragraph-7}}</p></article>
+      <p class="callout">{{text:paragraph-8}}</p></div>
+      <div><h2>{{text:heading-8}}</h2><p>{{text:paragraph-9}}<strong>{{text:paragraph-10}}</strong>{{text:paragraph-11}}</p>
+      <p>{{text:paragraph-12}}</p></div></div></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="workers" data-chapter="5" aria-labelledby="workers-title" hidden>
+    <header class="slide-heading"><h1 id="workers-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div class="split">
+    <div><div class="evidence-grid cols2"><figure class="figure" ><button type="button" data-image="29_1" aria-label="放大《摩登时代》剧照"><img data-asset="29_1" alt="《摩登时代》剧照"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="29_1" data-obs aria-label="观察《摩登时代》剧照">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="29_0" aria-label="放大芝加哥工人大罢工"><img data-asset="29_0" alt="芝加哥工人大罢工"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="29_0" data-obs aria-label="观察芝加哥工人大罢工">观察点</button></figcaption></figure></div>
+      <p class="body-text">{{text:paragraph-1}}<strong>{{text:paragraph-2}}</strong>{{text:paragraph-3}}</p>
+      <details class="answer"><summary>{{text:prompt-1}}</summary><div>19世纪欧洲工人运动标志着工人阶级登上历史舞台，促进了马克思主义的诞生。经过一系列斗争，最长工时受到限制，最低工资得到一定保障。</div></details></div>
+    <div data-evidence><article class="quote"><h2>{{text:heading-1}}</h2><blockquote>{{text:quotation-1}}<span data-mark="0">{{text:quotation-2}}</span>{{text:quotation-3}}<span data-mark="1">{{text:quotation-4}}</span>{{text:quotation-5}}</blockquote><p class="note">{{text:paragraph-4}}</p></article>
+   <div class="segmented" role="group" aria-label="查找史料依据"><button data-clue="0" data-result="机器提高生产率，交通扩大了人们的活动范围，教育也逐渐普及。" aria-pressed="false">最好的时候</button><button data-clue="1" data-result="长时间劳动、恶劣的居住和工作环境、传染病与职业病，威胁着许多工人的健康。" aria-pressed="false">最坏的时候</button></div>
+   <p data-explanation-text aria-live="polite" class="callout">选择引文中的一面，找出本课能够支持这一判断的证据。</p></div>
+  </div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="recap-5" data-chapter="5" aria-labelledby="recap-5-title" hidden>
+    <header class="slide-heading"><h1 id="recap-5-title" tabindex="-1">{{text:title}}</h1></header>
+    
+    <div class="lesson-summary">
+      <p class="objective"><b>{{text:paragraph-1}}</b>　{{text:paragraph-2}}<span>{{text:paragraph-3}}</span></p>
+      <div class="split">
+        <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
+      </div>
+      <div class="reflection">
+        <label class="write-label" for="summary-response-5">{{text:prompt-1}}</label><textarea id="summary-response-5" data-write rows="2"></textarea>
+        <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-4}}</p></div></details>
+      </div>
+    </div>
+  </section>
+<section class="slide" id="digital" data-chapter="6" aria-labelledby="digital-title" hidden>
+    <header class="slide-heading"><h1 id="digital-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <p class="lede"><b>{{text:intro-1}}</b>　{{text:intro-2}}</p>
+  <div class="evidence-grid cols3"><figure class="figure" ><button type="button" data-image="30_1" aria-label="放大电子计算机“埃尼阿克”"><img data-asset="30_1" alt="电子计算机“埃尼阿克”"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="30_1" data-obs aria-label="观察电子计算机“埃尼阿克”">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="31_1" aria-label="放大无人车间"><img data-asset="31_1" alt="无人车间"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="31_1" data-obs aria-label="观察无人车间">观察点</button></figcaption></figure><figure class="figure" ><button type="button" data-image="33_0" aria-label="放大智能送餐机器人"><img data-asset="33_0" alt="智能送餐机器人"></button>
+    <figcaption><div><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></div><button data-image="33_0" data-obs aria-label="观察智能送餐机器人">观察点</button></figcaption></figure></div>
+  <div data-tabs><div class="segmented" role="group" aria-label="计算机与人工智能的发展"><button type="button" data-tab="0" aria-pressed="true">1946年</button><button type="button" data-tab="1" aria-pressed="false">20世纪50年代</button><button type="button" data-tab="2" aria-pressed="false">1969年</button><button type="button" data-tab="3" aria-pressed="false">20世纪90年代以来</button></div>
+    <div data-panel="0" ><p class="process-detail">{{text:paragraph-1}}</p></div><div data-panel="1" hidden><p class="process-detail">{{text:paragraph-2}}</p></div><div data-panel="2" hidden><p class="process-detail">{{text:paragraph-3}}</p></div><div data-panel="3" hidden><p class="process-detail">{{text:paragraph-4}}</p></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="frontier" data-chapter="6" aria-labelledby="frontier-title" hidden>
+    <header class="slide-heading"><h1 id="frontier-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-tabs><div class="segmented" role="group" aria-label="探索科技成果"><button type="button" data-tab="0" aria-pressed="true">航天与海洋</button><button type="button" data-tab="1" aria-pressed="false">原子能、生物与新材料</button></div>
+    <div data-panel="0" ><div class="milestones"><div data-recall><div class="table-tools"><h2>{{text:heading-1}}</h2><button class="subtle" data-all aria-pressed="false">全部显示</button></div>
+  <table><thead><tr><th scope="col">科技成果</th><th scope="col">时间</th><th scope="col">意义或数据</th></tr></thead>
+  <tbody><tr><th scope="row"><button class="text-link" data-image="31_0">斯普特尼克1号</button></th><td data-label="时间" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">1957年</span></button></td><td data-label="意义或数据" class="">{{text:table-cell-1}}</td></tr><tr><th scope="row">{{text:table-cell-2}}</th><td data-label="时间" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">1997年</span></button></td><td data-label="意义或数据" class="">{{text:table-cell-3}}</td></tr><tr><th scope="row"><button class="text-link" data-image="31_2">嫦娥四号与玉兔二号</button></th><td data-label="时间" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">2019年1月3日</span></button></td><td data-label="意义或数据" class="">{{text:table-cell-4}}</td></tr><tr><th scope="row"><button class="text-link" data-image="30_0">第55颗北斗导航卫星</button></th><td data-label="时间" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">2020年6月23日</span></button></td><td data-label="意义或数据" class="">{{text:table-cell-5}}</td></tr><tr><th scope="row"><button class="text-link" data-image="31_3">“奋斗者号”载人潜水器</button></th><td data-label="时间" class="covered"><button data-reveal aria-expanded="false"><span class="cover">？</span><span class="solution">2020年</span></button></td><td data-label="意义或数据" class="">{{text:table-cell-6}}</td></tr></tbody></table></div></div></div><div data-panel="1" hidden><div class="split"><div><figure class="figure" ><button type="button" data-image="32_0" aria-label="放大参观者观看人类基因组数字显示图"><img data-asset="32_0" alt="参观者观看人类基因组数字显示图"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="32_0" data-obs aria-label="观察参观者观看人类基因组数字显示图">观察点</button></figcaption></figure>
+      <details class="answer"><summary>{{text:prompt-1}}</summary><div>教材《全球通史》节选对照了战争破坏与核电、医学等和平用途。评价技术还要考虑使用目的和社会后果。</div></details></div>
+      <div class="fields"><h2>{{text:heading-2}}</h2><p>{{text:paragraph-1}}</p>
+      <h2>{{text:heading-3}}</h2><p>{{text:paragraph-2}}</p>
+      <h2>{{text:heading-4}}</h2><p>{{text:paragraph-3}}</p></div></div></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="science" data-chapter="6" aria-labelledby="science-title" hidden>
+    <header class="slide-heading"><h1 id="science-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div class="map-widget" data-map="modern">
+  <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">北斗与深潜</button><button type="button" data-layer="1" aria-pressed="false">通信与救灾</button><button type="button" data-layer="2" aria-pressed="false">电子计算机</button></div>
+  <p class="map-time" data-time></p>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">{{text:paragraph-1}}</p></div>
+  <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="rescue" data-chapter="6" aria-labelledby="rescue-title" hidden>
+    <header class="slide-heading"><h1 id="rescue-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-tabs><div class="segmented" role="group" aria-label="现代科技的影响"><button type="button" data-tab="0" aria-pressed="true">救灾现场</button><button type="button" data-tab="1" aria-pressed="false">生产与管理</button><button type="button" data-tab="2" aria-pressed="false">通信与生活</button></div>
+    <div data-panel="0" ><div class="split">
+    <div data-evidence><article class="quote"><h2>{{text:heading-1}}</h2><blockquote>{{text:quotation-1}}<span data-mark="0">{{text:quotation-2}}</span>{{text:quotation-3}}<span data-mark="1">{{text:quotation-4}}</span>{{text:quotation-5}}<span data-mark="2">{{text:quotation-6}}</span>{{text:quotation-7}}</blockquote><p class="note">{{text:paragraph-1}}</p></article>
+   <div class="segmented" role="group" aria-label="查找史料依据"><button data-clue="0" data-result="4台机器人覆盖6个乡镇，拓展救援队的观察范围。" aria-pressed="false">排查范围</button><button data-clue="1" data-result="近50平方千米指获取空中信息的区域面积，为救援队判断灾情提供依据。" aria-pressed="false">信息获取</button><button data-clue="2" data-result="50余栋描述的是排查对象的数量。机器人可以辅助人员了解危险区域的情况。" aria-pressed="false">危楼排查</button></div>
+   <p data-explanation-text aria-live="polite" class="callout">选择一项，找出支持判断的原文。</p></div>
+    <div><section class="question" data-question="robot"><h2>{{text:heading-2}}</h2><div class="choices" role="group" aria-label="选择判断">
+    <button type="button" aria-pressed="false" data-choice="0" data-correct="false" data-explanation="50余栋是危楼数量。没有人工排查用时，无法计算效率提高了几倍。">排查效率提高了50倍</button><button type="button" aria-pressed="false" data-choice="1" data-correct="true" data-explanation="材料列出了覆盖的乡镇、面积和危楼数量，说明机器人辅助了大范围排查。">机器人扩大了信息获取范围</button><button type="button" aria-pressed="false" data-choice="2" data-correct="false" data-explanation="机器人提供空中信息，研判灾情和组织救援仍然离不开人。">救援队已被机器人取代</button>
+    </div><p class="feedback" aria-live="polite"></p></section>
+    <p class="callout">{{text:paragraph-2}}</p></div></div></div><div data-panel="1" hidden><div class="split feature"><figure class="figure" ><button type="button" data-image="31_1" aria-label="放大无人车间"><img data-asset="31_1" alt="无人车间"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="31_1" data-obs aria-label="观察无人车间">观察点</button></figcaption></figure><div><h2>{{text:heading-3}}</h2><p>{{text:paragraph-3}}</p>
+    <p>{{text:paragraph-4}}</p>
+    <details class="answer"><summary>{{text:prompt-1}}</summary><div>设备的设计、编程、维护和管理都凝结着劳动者的知识与经验。劳动内容和分工随技术而改变。</div></details></div></div></div><div data-panel="2" hidden><div class="split feature"><figure class="figure" ><button type="button" data-image="33_1" aria-label="放大青藏高原上的通信基站"><img data-asset="33_1" alt="青藏高原上的通信基站"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="33_1" data-obs aria-label="观察青藏高原上的通信基站">观察点</button></figcaption></figure><div>
+    <article class="quote"><h2>{{text:heading-4}}</h2><blockquote>{{text:quotation-8}}</blockquote><p class="note">{{text:paragraph-5}}</p></article>
+    <p>{{text:paragraph-6}}</p>
+    <details class="answer"><summary>{{text:prompt-2}}</summary><div>技术应用不当也会带来负面影响。例如，未经核实的信息也可能快速传播。分享前可先比较出处和证据。</div></details></div></div></div></div>
+  <p class="source">{{text:source-1}}</p>
+  </section>
+<section class="slide" id="recap-6" data-chapter="6" aria-labelledby="recap-6-title" hidden>
+    <header class="slide-heading"><h1 id="recap-6-title" tabindex="-1">{{text:title}}</h1></header>
+    
+    <div class="lesson-summary">
+      <p class="objective"><b>{{text:paragraph-1}}</b>　{{text:paragraph-2}}<span>{{text:paragraph-3}}</span></p>
+      <div class="split">
+        <section><h2>{{text:heading-1}}</h2><ul><li>{{text:list-item-1}}</li><li>{{text:list-item-2}}</li><li>{{text:list-item-3}}</li><li>{{text:list-item-4}}</li></ul></section><section><h2>{{text:heading-2}}</h2><ul><li>{{text:list-item-5}}</li><li>{{text:list-item-6}}</li><li>{{text:list-item-7}}</li><li>{{text:list-item-8}}</li></ul></section>
+      </div>
+      <div class="reflection">
+        <label class="write-label" for="summary-response-6">{{text:prompt-1}}</label><textarea id="summary-response-6" data-write rows="2"></textarea>
+        <details class="answer"><summary>{{text:prompt-2}}</summary><div><p>{{text:paragraph-4}}</p></div></details>
+      </div>
+    </div>
+  </section>
+<section class="slide" id="review" data-chapter="6" aria-labelledby="review-title" hidden>
+    <header class="slide-heading"><h1 id="review-title" tabindex="-1">{{text:title}}</h1></header>
+    
+  <div data-tabs><div class="segmented" role="group" aria-label="三次变革"><button type="button" data-tab="0" aria-pressed="true">农业社会</button><button type="button" data-tab="1" aria-pressed="false">工业革命</button><button type="button" data-tab="2" aria-pressed="false">信息革命</button></div>
+    <div data-panel="0" ><div class="split recap"><figure class="figure" ><button type="button" data-image="21_0" aria-label="放大成都老官山汉墓出土的蜀锦提花机模型"><img data-asset="21_0" alt="成都老官山汉墓出土的蜀锦提花机模型"></button>
+    <figcaption><div><span>{{text:caption-1}}</span><small>{{text:note-1}}</small></div><button data-image="21_0" data-obs aria-label="观察成都老官山汉墓出土的蜀锦提花机模型">观察点</button></figcaption></figure><div><h2>{{text:heading-1}}</h2><p>{{text:paragraph-1}}</p><p class="process-detail">{{text:paragraph-2}}</p></div></div></div><div data-panel="1" hidden><div class="split recap"><figure class="figure" ><button type="button" data-image="25_0" aria-label="放大工业革命期间的纺织工厂车间"><img data-asset="25_0" alt="工业革命期间的纺织工厂车间"></button>
+    <figcaption><div><span>{{text:caption-2}}</span><small>{{text:note-2}}</small></div><button data-image="25_0" data-obs aria-label="观察工业革命期间的纺织工厂车间">观察点</button></figcaption></figure><div><h2>{{text:heading-2}}</h2><p>{{text:paragraph-3}}</p><p class="process-detail">{{text:paragraph-4}}</p></div></div></div><div data-panel="2" hidden><div class="split recap"><figure class="figure" ><button type="button" data-image="31_1" aria-label="放大无人车间"><img data-asset="31_1" alt="无人车间"></button>
+    <figcaption><div><span>{{text:caption-3}}</span><small>{{text:note-3}}</small></div><button data-image="31_1" data-obs aria-label="观察无人车间">观察点</button></figcaption></figure><div><h2>{{text:heading-3}}</h2><p>{{text:paragraph-5}}</p><p class="process-detail">{{text:paragraph-6}}</p></div></div></div></div>
+  <div class="reflection"><label class="write-label" for="exit-response">{{text:prompt-1}}</label><textarea id="exit-response" data-write rows="2"></textarea>
+  <details class="answer"><summary>{{text:prompt-2}}</summary><div>从手工织布到机器纺织，劳动者从分散生产走向集中协作。工厂统一工时和工序，提高生产率，守时也逐渐成为社会生活的要求。</div></details></div>
+  <p class="source">{{text:source-1}}</p>
+  </section></main>
+<footer class="bottom"><span id="position" aria-live="polite"></span>
+<nav class="sections" aria-label="课堂环节"><button data-section="tools" data-chapter="4">耕作工具</button><button data-section="water" data-chapter="4">耕作与灌溉</button><button data-section="craft" data-chapter="4">手工业</button><button data-section="forms" data-chapter="4">劳作方式</button><button data-section="family" data-chapter="4">史料排序</button><button data-section="recap-4" data-chapter="4">小结</button><button data-section="mill" data-chapter="5">机器生产</button><button data-section="rules" data-chapter="5">工厂制度</button><button data-section="industry" data-chapter="5">工业地图</button><button data-section="clock" data-chapter="5">生活变化</button><button data-section="workers" data-chapter="5">工人处境</button><button data-section="recap-5" data-chapter="5">小结</button><button data-section="digital" data-chapter="6">计算机与智能</button><button data-section="frontier" data-chapter="6">科技突破</button><button data-section="science" data-chapter="6">科技地图</button><button data-section="rescue" data-chapter="6">科技与生活</button><button data-section="recap-6" data-chapter="6">小结</button><button data-section="review" data-chapter="6">单元回顾</button></nav>
+<nav aria-label="翻页"><button id="previous">← 上一页</button><button id="next">下一页 →</button></nav></footer>
+<dialog id="goals-dialog" aria-labelledby="goals-title"><form method="dialog"><button autofocus>关闭</button></form>
+ <h2 id="goals-title">第二单元 生产工具与劳作方式</h2><article class="quote"><h2>教材单元导语末段</h2><blockquote>通过本单元的学习，了解劳动在社会生产中的作用，以及历史上劳动工具和主要劳作方式的变化；认识大机器生产、工厂制度、人工智能技术等对人类劳作方式及生活方式的影响；理解劳动人民对历史的推动作用，以及生产方式的变革给人类社会带来的革命性意义。</blockquote><p class="note">教材第18页</p></article>
+ <article class="quote"><h2>课程标准 · 专题 2.2</h2><blockquote>了解劳动在社会生产中的作用，以及历史上劳动工具和主要劳作方式的变化；认识大机器生产、工厂制度、现代科学技术等对人类劳作方式及生活方式的影响；理解劳动人民对历史的推动作用，以及生产方式的变革对人类社会发展所具有的革命性意义。</blockquote><p class="note">《普通高中历史课程标准（2017年版2025年修订）》第26页</p></article></dialog>
+<dialog id="atlas" aria-label="古代生产工具与劳作地图"><form method="dialog"><button autofocus>返回课件</button></form><div class="map-widget" data-map="ancient">
+  <div class="segmented" role="group" aria-label="切换地图专题"><button type="button" data-layer="0" aria-pressed="true">冶铁传播</button><button type="button" data-layer="1" aria-pressed="false">中国农具</button><button type="button" data-layer="2" aria-pressed="false">手工业</button><button type="button" data-layer="3" aria-pressed="false">庄园劳作</button></div>
+  <p class="map-time" data-time></p>
+  <div class="map-layout"><div class="map-panel"><div data-canvas></div><p class="note map-legend">圆点示意地区或地点 · Natural Earth 底图</p></div>
+  <aside class="map-facts"><div data-locations class="location-list" role="group" aria-label="选择地点"></div><div data-map-info aria-live="polite"></div></aside></div></div></dialog>
+<dialog id="image-dialog" aria-labelledby="image-caption"><form method="dialog"><button autofocus>关闭图片</button></form>
+ <figure><img id="enlarged" alt=""><figcaption id="image-caption"></figcaption></figure><details class="answer"><summary>观察与思考</summary><div id="image-prompt"></div></details></dialog>
+<script type="application/json" id="lesson">{{lesson-data}}</script><script>const lesson = JSON.parse(document.getElementById('lesson').textContent);
+const stage = document.getElementById('stage');
+const goalsDialog = document.getElementById('goals-dialog');
+const slides = [...stage.querySelectorAll('.slide')];
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const positionText = document.getElementById('position');
+const dialog = document.getElementById('image-dialog');
+const fullscreen = document.getElementById('fullscreen');
+const svgNS = 'http://www.w3.org/2000/svg';
+const draftKey = 'history-elective2-unit2-v1';
+let slideIndex = 0;
+let imageTrigger;
+let sequence = [];
+let draft = {};
+
+try { draft = JSON.parse(localStorage.getItem(draftKey) || '{}') || {}; } catch {}
+function openSlide(id, focus = true) {
+  const index = slides.findIndex(slide => slide.id === id);
+  if (index < 0) return;
+  slides[index].querySelectorAll('[data-recall]').forEach(resetRecall);
+  slideIndex = index;
+  slides.forEach((slide, i) => { slide.hidden = i !== index; });
+  const chapter = slides[index].dataset.chapter;
+  const chapters = document.querySelectorAll('[data-lesson]');
+  setActive(chapters, document.querySelector('[data-lesson="' + chapter + '"]'));
+  const sections = document.querySelectorAll('[data-section]');
+  sections.forEach(button => { button.hidden = button.dataset.chapter !== chapter; });
+  setActive(sections, sections[index]);
+  const pages = slides.filter(slide => slide.dataset.chapter === chapter);
+  stage.scrollTop = 0;
+  positionText.textContent = `第 ${pages.indexOf(slides[index]) + 1} / ${pages.length} 页`;
+  const after = slides[index + 1]?.dataset.chapter;
+  const before = slides[index - 1]?.dataset.chapter;
+  next.textContent = after && after !== chapter ? '第' + after + '课 →' : '下一页 →';
+  previous.textContent = before && before !== chapter ? '← 第' + before + '课' : '← 上一页';
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  if (focus) slides[index].querySelector('h1').focus({preventScroll:true});
+}
+
+function move(offset) {
+  const target = slides[slideIndex + offset];
+  if (target) openSlide(target.id);
+}
+
+function setActive(buttons, active) {
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+}
+
+function svgElement(name, attributes = {}, content = '') {
+  const element = document.createElementNS(svgNS, name);
+  Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+  if (content) element.textContent = content;
+  return element;
+}
+
+function createMap(widget) {
+  const config = lesson.maps[widget.dataset.map];
+  const controls = [...widget.querySelectorAll('[data-layer]')];
+  const locations = widget.querySelector('[data-locations]');
+  const info = widget.querySelector('[data-map-info]');
+  let graphic;
+  let layerIndex;
+  let activeId;
+  let renderedWidth = 0;
+
+  function showLocation(id) {
+    activeId = id;
+    const [, , label, date, [description, source], , , , image] = lesson.places[id];
+    locations.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.place === id)));
+    graphic.querySelectorAll('.marker').forEach(marker => {
+      const selected = marker.dataset.place === id;
+      marker.classList.toggle('selected', selected);
+      marker.setAttribute('aria-pressed', String(selected));
+    });
+    const heading = document.createElement('h2');
+    heading.textContent = date ? label + ' · ' + date : label;
+    info.replaceChildren(heading);
+    if (Array.isArray(description)) {
+      for (const [name, text] of description) {
+        const line = document.createElement('p');
+        const tag = document.createElement('b');
+        tag.textContent = name + '　';
+        line.append(tag, text);
+        info.append(line);
+      }
+    } else {
+      const body = document.createElement('p');
+      body.textContent = description;
+      const credit = document.createElement('p');
+      credit.className = 'note';
+      credit.textContent = source;
+      info.append(body, credit);
+    }
+    const pictures = Array.isArray(image) ? image : image ? [image] : [];
+    for (const asset of pictures) {
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'subtle map-image';
+      link.dataset.image = asset;
+      const caption = lesson.figures[asset][0];
+      if (Array.isArray(description)) {
+        const thumb = document.createElement('img');
+        thumb.src = lesson.images[asset];
+        thumb.alt = caption;
+        link.setAttribute('aria-label','放大' + caption);
+        link.append(thumb);
+      } else link.textContent = '查看教材插图 · ' + caption;
+      info.append(link);
+    }
+  }
+
+  function draw(layer, width) {
+    const height = width < 500 ? 282 : 320;
+    const [west, south, east, north] = layer.extent || config.extent;
+    const cosine = Math.cos((south + north) * Math.PI / 360);
+    const scale = Math.min((width - 26) / ((east - west) * cosine), (height - 36) / (north - south));
+    const project = ([lon, lat]) => [
+      width / 2 + (lon - (east + west) / 2) * scale * cosine,
+      height / 2 - (lat - (north + south) / 2) * scale,
+    ];
+    const path = (points, close = false) => points.map((point, i) => (i ? 'L' : 'M') + project(point).map(n => n.toFixed(1)).join(',')).join('') + (close ? 'Z' : '');
+    graphic = svgElement('svg', {viewBox:`0 0 ${width} ${height}`, role:'group', 'aria-label':`课堂地图 · ${layer.label}`});
+    const arrow = 'arrow-' + widget.dataset.map;
+    const defs = svgElement('defs');
+    const marker = svgElement('marker', {id:arrow,markerWidth:8,markerHeight:8,refX:7,refY:4,orient:'auto'});
+    marker.append(svgElement('path',{d:'M0,0 L8,4 L0,8 Z',fill:'#a3472f'}));
+    defs.append(marker);
+    graphic.append(defs);
+    const graticule = (east - west) > 80 ? 30 : 5;
+    for (let lon = Math.ceil(west / graticule) * graticule; lon <= east; lon += graticule)
+      graphic.append(svgElement('path', {d:path([[lon,south],[lon,north]]),class:'gridline'}));
+    for (let lat = Math.ceil(south / graticule) * graticule; lat <= north; lat += graticule)
+      graphic.append(svgElement('path', {d:path([[west,lat],[east,lat]]),class:'gridline'}));
+    graphic.append(svgElement('path', {d:lesson.land.map(ring => path(ring,true)).join(''),class:'land','fill-rule':'evenodd'}));
+    for (const id of layer.rivers || [])
+      graphic.append(svgElement('path', {d:lesson.rivers[id].map(line => path(line)).join(''),class:'river'}));
+    const routes = layer.routes || (layer.route ? [layer.route] : []);
+    for (const route of routes) {
+      graphic.append(svgElement('path',{d:path(route),class:'route','marker-end':`url(#${arrow})`}));
+    }
+
+    const showLabels = [];
+    layer.ids.forEach(id => {
+      const [lon,lat,label,, , dx,dy, anchor = 'middle'] = lesson.places[id];
+      const [x,y] = project([lon,lat]);
+      const point = svgElement('g',{class:'marker',tabindex:0,role:'button','aria-label':label});
+      point.dataset.place = id;
+      point.append(svgElement('circle',{cx:x,cy:y,r:12,class:'marker-hit'}));
+      point.append(svgElement('circle',{cx:x,cy:y,r:6,class:'marker-dot'}));
+      graphic.append(point);
+      const compact = width < 500;
+      const text = compact ? String(layer.ids.indexOf(id) + 1) : label;
+      const name = svgElement('text',{x:compact ? x : x+dx,y:compact ? y+(dy<0?-12:20) : y+dy,'text-anchor':compact?'middle':anchor,class:'map-label','aria-hidden':'true'},text);
+      showLabels.push(name);
+    });
+    graphic.append(...showLabels);
+    graphic.addEventListener('click', event => {
+      const pin = event.target.closest('.marker');
+      if (pin) showLocation(pin.dataset.place);
+    });
+    graphic.addEventListener('keydown', event => {
+      if (event.target.matches('.marker') && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        showLocation(event.target.dataset.place);
+      }
+    });
+    widget.querySelector('[data-canvas]').replaceChildren(graphic);
+  }
+
+  function refreshMap(force = false) {
+    const layer = config.layers[layerIndex];
+    const width = widget.querySelector('.map-panel').clientWidth;
+    if (!width || (!force && width === renderedWidth)) return;
+    renderedWidth = width;
+    draw(layer, Math.max(300, Math.min(width, 1000)));
+    locations.querySelectorAll('button').forEach((button, i) => {
+      button.textContent = (width < 500 ? (i+1) + ' · ' : '') + lesson.places[button.dataset.place][2];
+    });
+    showLocation(activeId);
+  }
+
+  function showLayer(index) {
+    const layer = config.layers[index];
+    layerIndex = index;
+    activeId = layer.ids[0];
+    setActive(controls, controls[index]);
+    widget.querySelector('[data-time]').textContent = layer.time;
+    widget.querySelector('.map-legend').textContent = (layer.legend || config.legend) + ' · Natural Earth 底图';
+    locations.replaceChildren(...layer.ids.map(placeId => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = lesson.places[placeId][2];
+      button.dataset.place = placeId;
+      button.addEventListener('click', () => showLocation(placeId));
+      return button;
+    }));
+    refreshMap(true);
+  }
+
+  controls.forEach(button => button.addEventListener('click', () => showLayer(Number(button.dataset.layer))));
+  const observer = new ResizeObserver(() => refreshMap());
+  observer.observe(widget.querySelector('.map-panel'));
+  showLayer(0);
+  return showLayer;
+}
+
+stage.querySelectorAll('[data-map]').forEach(createMap);
+
+function showFigure(button) {
+  const id = button.dataset.image;
+  const [label, kind, prompt] = lesson.figures[id];
+  const page = id.split('_')[0];
+  imageTrigger = button;
+  const shown = document.getElementById('enlarged');
+  shown.src = lesson.images[id];
+  shown.alt = label;
+  dialog.querySelector('details').open = button.hasAttribute('data-obs');
+  document.getElementById('image-prompt').textContent = prompt;
+
+  document.getElementById('image-caption').textContent = `${label} · ${kind}` + (page ? ` · 教材第${page}页` : '');
+  dialog.showModal();
+}
+
+function updateSequence(message = '', state = '') {
+  document.querySelectorAll('[data-step]').forEach(button => {
+    button.disabled = sequence.includes(Number(button.dataset.step));
+  });
+  const result = document.getElementById('sequence-result');
+  document.querySelector('.sequence-options').hidden = sequence.length === lesson.relations.length;
+  result.replaceChildren(...sequence.map((step, index) => {
+    const element = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.removeStep = index;
+    button.textContent = lesson.relations[step][0];
+    button.setAttribute('aria-label', '移出排序：' + button.textContent);
+    element.append(button);
+    return element;
+  }));
+  const feedback = document.getElementById('sequence-feedback');
+  feedback.className = 'feedback ' + state;
+  feedback.textContent = message;
+  return result;
+}
+
+function checkSequence() {
+  if (sequence.length !== lesson.relations.length) {
+    updateSequence('请先排完所有环节。', 'retry');
+    return;
+  }
+  const firstMismatch = sequence.findIndex((step, index) => step !== index);
+  if (firstMismatch !== -1) {
+    updateSequence(`从第 ${firstMismatch + 1} 项再想一想。点击已排卡片可将它移回候选区。`, 'retry');
+    return;
+  }
+  const result = updateSequence('顺序正确。工具改进使家庭劳作成为可能，政策也推动了这一变化。', 'correct');
+  [...result.children].forEach((item, i) => {
+    const description = document.createElement('p');
+    description.textContent = lesson.relations[i][1];
+    item.append(description);
+  });
+}
+
+const atlas = document.getElementById('atlas');
+const chooseLayer = createMap(atlas.querySelector('[data-map]'));
+atlas.addEventListener('click', e=>{
+  const b=e.target.closest('[data-image]');
+  if(b)showFigure(b);
+});
+function resetRecall(group){
+  group.querySelectorAll('[data-reveal]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  syncRecall(group);
+}
+function syncRecall(group){
+  const full=!group.querySelector('[data-reveal][aria-expanded=false]');
+  const all=group.querySelector('[data-all]');
+  all.textContent=full?'重新遮住':'全部显示';
+  all.setAttribute('aria-pressed',String(full));
+}
+stage.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  const {image,choice,step,sequence:action,removeStep,tab,atlasIndex,reveal,all,clue}=button.dataset;
+  if(image) showFigure(button);
+  if(atlasIndex!==undefined){
+    atlas.showModal();
+    chooseLayer(Number(atlasIndex));
+  }
+  if(tab!==undefined){
+    const group=button.closest('[data-tabs]');
+    setActive(group.querySelectorAll('[data-tab]'),button);
+    group.querySelectorAll('[data-panel]').forEach(item=>{
+      const show=item.dataset.panel===tab;
+      if(show&&item.hidden)item.querySelectorAll('[data-recall]').forEach(resetRecall);
+      item.hidden=!show;
+    });
+  }
+  if(reveal!==undefined || all!==undefined){
+    const group=button.closest('[data-recall]');
+    if(reveal!==undefined)button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+    else group.querySelectorAll('[data-reveal]').forEach(b=>b.setAttribute('aria-expanded',String(button.getAttribute('aria-pressed')!=='true')));
+    syncRecall(group);
+  }
+  if(clue!==undefined){
+    const group=button.closest('[data-evidence]');
+    setActive(group.querySelectorAll('[data-clue]'),button);
+    group.querySelectorAll('[data-mark]').forEach(span=>span.classList.toggle('marked',span.dataset.mark===clue));
+    group.querySelector('[data-explanation-text]').textContent=button.dataset.result;
+  }
+  if (choice !== undefined) {
+    const group = button.closest('[data-question]');
+    setActive(group.querySelectorAll('[data-choice]'), button);
+    const feedback = group.querySelector('.feedback');
+    const correct = button.dataset.correct === 'true';
+    feedback.className = 'feedback ' + (correct ? 'correct' : 'retry');
+    feedback.textContent = (correct ? '判断正确。' : '再核对材料。') + button.dataset.explanation;
+    feedback.scrollIntoView({block:'nearest'});
+  }
+  if (step !== undefined) {
+    sequence.push(Number(step));
+    updateSequence().lastElementChild?.querySelector('button').focus();
+  }
+  if (removeStep !== undefined) {
+    const i = sequence.splice(Number(removeStep), 1)[0];
+    updateSequence();
+    stage.querySelector(`[data-step="${i}"]`).focus();
+  }
+  if (action === 'check') checkSequence();
+  if (action === 'reset') {
+    sequence = [];
+    updateSequence('已清空排序。');
+  }
+});
+
+for (const field of stage.querySelectorAll('[data-write]')) {
+  field.value = draft[field.id] || '';
+  field.addEventListener('input', () => {
+    draft[field.id] = field.value;
+    try { localStorage.setItem(draftKey, JSON.stringify(draft)); } catch {}
+  });
+}
+
+for (const image of stage.querySelectorAll('[data-asset]')) image.src = lesson.images[image.dataset.asset];
+
+document.getElementById('goals').onclick = () => goalsDialog.showModal();
+for (const button of document.querySelectorAll('[data-lesson]')) {
+  button.addEventListener('click', () => {
+    openSlide(slides.find(slide => slide.dataset.chapter === button.dataset.lesson).id);
+  });
+}
+for (const link of document.querySelectorAll('[data-section]')) {
+  link.addEventListener('click', () => openSlide(link.dataset.section));
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+dialog.addEventListener('close', () => imageTrigger?.focus({preventScroll:true}));
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { fullscreen.textContent = '当前无法全屏'; }
+};
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+});
+document.addEventListener('keydown', event => {
+  if (dialog.open || atlas.open || goalsDialog.open || event.ctrlKey || event.metaKey || event.altKey ||
+    event.target.closest('input, select, textarea, summary, [role=button]')) return;
+  const offset = {ArrowLeft:-1, PageUp:-1, ArrowRight:1, PageDown:1}[event.key];
+  if (offset) {
+    event.preventDefault();
+    move(offset);
+  }
+});
+openSlide(slides[0].id, false);
+
+const tasks=[
+  [1,'机器昼夜运转，怎样让不同工人接续工作？','倒班制让不同班次的工人轮流上岗，维持机器运转。'],
+  [0,'一处原料积压，另一处缺料停工，怎样避免这种浪费？','工厂统一供应、合理调配原料，让不同工序得到所需原料。'],
+  [3,'前一道工序生产的零件堆满仓库，下一道工序接不上，怎样协调？','流水线把各道工序联系起来，要求按节奏协作，并对质量进行监督。'],
+  [2,'工厂主怎样要求工人按时到岗、服从统一管理？','工厂用规章制度约束工人。严格纪律和惩罚也给工人带来压力。']
+];
+let taskIndex=0;
+const taskButtons=[...document.querySelectorAll('[data-rule]')];
+const taskNext=document.querySelector('#work-next');
+const taskFeedback=document.querySelector('#work-feedback');
+function newTask(index){
+  taskIndex=index;
+  document.querySelector('#work-progress').textContent='车间问题　'+(index+1)+' / '+tasks.length;
+  document.querySelector('#work-task').textContent=tasks[index][1];
+  taskFeedback.textContent='';
+  taskFeedback.className='feedback';
+  taskNext.disabled=true;
+  taskNext.textContent=index===tasks.length-1?'查看小结':'下一题';
+  taskButtons.forEach(b=>b.disabled=false);
+  setActive(taskButtons,null);
+}
+taskButtons.forEach((b,i)=>b.onclick=()=>{
+  setActive(taskButtons,b);
+  const okay=i===tasks[taskIndex][0];
+  taskFeedback.className='feedback '+(okay?'correct':'retry');
+  taskFeedback.textContent=okay?'判断正确。'+tasks[taskIndex][2]:['调配原料主要解决缺料与积压。','倒班主要解决不同时段的人手安排。','厂规主要约束工人的行为。','流水线主要协调工序之间的配合。'][i]+'再看看车间遇到的具体问题。';
+  taskNext.disabled=!okay;
+});
+taskNext.onclick=()=>{
+  if(taskIndex<tasks.length-1)return newTask(taskIndex+1);
+  taskFeedback.textContent='四题全部完成。工厂把时间、纪律、工序和原料纳入统一管理，改变了工人的劳作方式。';
+  taskButtons.forEach(b=>b.disabled=true);
+  taskNext.disabled=true;
+};
+document.querySelector('#work-reset').onclick=()=>newTask(0);
+newTask(0);
+</script></body></html>
